@@ -2880,6 +2880,61 @@
 @keyframes heroSlide{0%{opacity:0}10%{opacity:1}45%{opacity:1}55%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.hero-slides img{animation:none;opacity:0}.hero-slides img:first-child{opacity:1}}
 </style>
+
+<style>
+/* Verified ward profile and public development dashboard */
+.ward-profile-kicker{font-size:11px;letter-spacing:.02em;font-weight:800;color:var(--primary,#2563eb);margin-bottom:5px}
+.ward-source-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ward-source-chips span{font-size:11px;padding:5px 9px;border-radius:999px;background:rgba(37,99,235,.09);color:var(--text-main,#1e293b);border:1px solid rgba(37,99,235,.16)}
+.ward-metric-grid{margin:12px 0}
+.ward-mini-grid{margin-top:8px}
+.ward-fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.ward-fact-grid>div{min-width:0;border:1px solid var(--border,#e5e7eb);background:var(--surface,#f8fafc);border-radius:12px;padding:10px 12px}
+.ward-fact-grid span{display:block;font-size:11px;color:var(--text-muted,#64748b);margin-bottom:4px}
+.ward-fact-grid b{display:block;font-size:13px;color:var(--text-main,#0f172a);line-height:1.5;overflow-wrap:anywhere}
+.ward-body-copy{font-size:13px;line-height:1.85;color:var(--text-main,#1f2937);margin:9px 0}
+.ward-table-wrap{width:100%;overflow-x:auto;margin:10px 0;border:1px solid var(--border,#e5e7eb);border-radius:12px}
+.ward-data-table{min-width:560px;margin:0}
+.ward-data-table th{white-space:nowrap}
+.ward-data-table td{line-height:1.6}
+.ward-numbered-list{padding-left:22px;line-height:1.9;font-size:13px}
+.ward-numbered-list li{padding-left:3px;margin:2px 0}
+.ward-link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ward-link-row a,.ward-link-grid a{display:block;text-decoration:none!important;border:1px solid var(--border,#e5e7eb);border-radius:11px;padding:10px 12px;background:var(--surface,#f8fafc);color:var(--primary,#1d4ed8)!important;font-size:12px;font-weight:700;line-height:1.55}
+.ward-link-row a{flex:1 1 180px}
+.ward-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.ward-link-grid a b{display:block;font-size:12px;margin-bottom:3px}
+.ward-link-grid a span{display:block;font-size:11px;font-weight:400;color:var(--text-muted,#64748b)}
+.ward-place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.ward-place-card{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:12px;background:var(--surface,#f8fafc);min-width:0}
+.ward-place-card b{display:block;font-size:13px;margin-bottom:5px}
+.ward-place-card span{display:block;font-size:11px;line-height:1.55;color:var(--text-muted,#64748b)}
+.ward-contact-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.ward-contact-box>div{border:1px solid var(--border,#e5e7eb);border-radius:11px;padding:10px;background:var(--surface,#f8fafc);min-width:0}
+.ward-contact-box span{display:block;font-size:11px;color:var(--text-muted,#64748b);margin-bottom:4px}
+.ward-contact-box b{font-size:12px;overflow-wrap:anywhere}
+.ward-priority-list{display:grid;gap:9px;margin-top:12px}
+.ward-priority-list>div{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:12px;background:var(--surface,#fff)}
+.ward-priority-list b{font-size:13px;line-height:1.5;display:block}
+.ward-priority-list p{font-size:12px;line-height:1.7;margin:5px 0;color:var(--text-main,#334155)}
+.ward-priority-list small{display:block;font-size:11px;line-height:1.6;color:var(--text-muted,#64748b)}
+.ward-phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.ward-phase-grid>div{border-left:3px solid var(--primary,#2563eb);padding:9px 11px;background:var(--surface,#f8fafc);border-radius:8px}
+.ward-phase-grid b{font-size:12px}
+.ward-phase-grid p{font-size:11px;line-height:1.65;margin:5px 0 0;color:var(--text-muted,#64748b)}
+.ward-note-foot{margin-top:13px;border-top:1px solid var(--border,#e5e7eb);padding-top:10px;color:var(--text-muted,#64748b);font-size:11px;line-height:1.75}
+#screen-ward-profile .upgrade-panel,#screen-public-dashboard .upgrade-panel{margin-bottom:12px}
+#screen-ward-profile .upgrade-panel h3,#screen-public-dashboard .upgrade-panel h3{margin:0 0 9px;font-size:17px}
+#screen-ward-profile .upgrade-panel h4,#screen-public-dashboard .upgrade-panel h4{margin:13px 0 6px;font-size:14px}
+#screen-ward-profile .upgrade-list li{margin:4px 0;line-height:1.7}
+@media(max-width:520px){
+ .ward-fact-grid,.ward-link-grid,.ward-contact-box,.ward-phase-grid{grid-template-columns:1fr}
+ .ward-place-grid{grid-template-columns:1fr}
+ .ward-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ward-fact-grid b{font-size:12px}
+}
+</style>
+
 </head>
 <body>
 <style>
@@ -10811,35 +10866,354 @@ body{top:0!important}
          ======================================================================== -->
 
     <!-- DIGITAL WARD UPGRADE: profile, public dashboard and admin workspace -->
+
     <section id="screen-ward-profile" class="screen">
-      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">डिजिटल वडा प्रोफाइल</div></div>
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">श्रीचौर डिजिटल वडा प्रोफाइल</div>
+      </div>
+
+      <div class="upgrade-panel" style="overflow:hidden;">
+        <div class="ward-profile-kicker">आधिकारिक स्रोतमा आधारित स्थानीय प्रोफाइल · स्रोत समीक्षा: ४ डिसेम्बर २०२६</div>
+        <h2 style="margin:4px 0 8px;">मोलुङ गाउँपालिका · वडा नं. ६ (श्रीचौर)</h2>
+        <p style="margin:0;color:var(--text-muted);line-height:1.8;">ओखलढुङ्गा जिल्ला, कोशी प्रदेश — जनसङ्ख्या, भूगोल, शिक्षा, स्वास्थ्य, सडक, खानेपानी, कृषि, संस्कृति, पर्यटन र सार्वजनिक सम्पदाको वर्गीकृत विवरण।</p>
+        <div class="upgrade-note" style="margin-top:12px;">यो नागरिक सूचना तथा तथ्याङ्क प्रोफाइल हो, सरकारी प्रमाणपत्र वा आधिकारिक निर्णय होइन। उपलब्ध सरकारी प्रतिवेदन र सार्वजनिक सूचीबाट तथ्य राखिएका छन्। सर्वेक्षण वा कार्यालयबाट अद्यावधिक पुष्टि नभएका विवरणलाई स्पष्ट रूपमा जनाइएको छ।</div>
+        <div class="ward-source-chips">
+          <span>जनगणना २०७८</span><span>मोलुङ अध्ययन प्रतिवेदन २०८२</span><span>वडा ६ स्वतः प्रकाशन २०८१/८२</span>
+        </div>
+      </div>
+
+      <div class="upgrade-grid ward-metric-grid">
+        <div class="upgrade-stat"><strong>२,३२५</strong><span>वडा नं. ६ को जनसङ्ख्या · जनगणना २०७८</span></div>
+        <div class="upgrade-stat"><strong>५२७</strong><span>घरपरिवार · जनगणना २०७८</span></div>
+        <div class="upgrade-stat"><strong>११</strong><span>प्रतिवेदनमा सूचीकृत ग्रामीण कृषि सडक मार्ग</span></div>
+        <div class="upgrade-stat"><strong>११</strong><span>नाम उल्लेख भएका खानेपानी योजना</span></div>
+      </div>
+
       <div class="upgrade-panel">
-        <h2 style="margin:0 0 6px">मोलुङ गाउँपालिका · वडा नं. ६ श्रीचौर</h2>
-        <p style="margin:0;color:var(--text-muted)">नागरिक, भूगोल, पूर्वाधार र स्थानीय सम्भावनाको तथ्यमा आधारित परिचय</p>
-        <div class="upgrade-note">तथ्याङ्क अद्यावधिक गर्न वडा कार्यालयबाट प्रमाणित विवरण आवश्यक हुन्छ। खाली/अप्रमाणित विवरणलाई अनुमान गरेर सार्वजनिक गरिएको छैन।</div>
+        <h3>१. प्रशासनिक परिचय र भूगोल</h3>
+        <div class="ward-fact-grid">
+          <div><span>स्थानीय तह</span><b>मोलुङ गाउँपालिका</b></div>
+          <div><span>वडा</span><b>६ — श्रीचौर</b></div>
+          <div><span>जिल्ला</span><b>ओखलढुङ्गा</b></div>
+          <div><span>प्रदेश</span><b>कोशी प्रदेश</b></div>
+          <div><span>वडा कार्यालय स्थान</span><b>श्रीचौर</b></div>
+          <div><span>पूर्व प्रशासनिक संरचना</span><b>साबिक श्रीचौर गाविसका वडा ४–९</b></div>
+        </div>
+        <p class="ward-body-copy">मोलुङ गाउँपालिका ८ वडामा विभाजित छ। पालिकाको क्षेत्रफल १११.४७ वर्ग किलोमिटर रहेको २०८२ को पालिका अध्ययन प्रतिवेदनमा उल्लेख छ (केही दोस्रो स्रोतले गोलाकार रूपमा ११२.० वर्ग कि.मि. देखाउँछन्; यस प्रोफाइलमा पालिकाको आफ्नै प्रतिवेदनको १११.४७ प्रयोग गरिएको छ)। पालिकाको उचाइ ६१२ मिटरदेखि २,९६९ मिटरसम्म फैलिएको छ; पालिका केन्द्र करिब १,१६० मिटरमा रहेको प्रतिवेदनमा उल्लेख छ।</p>
+        <div class="upgrade-note">वडा नं. ६ श्रीचौरको छुट्टै क्षेत्रफल (वर्ग कि.मि.) आधिकारिक रूपमा खुलेको स्रोतमा भेटिएन। त्यसैले पालिकाको १११.४७ वर्ग कि.मि. लाई वडा ६ को क्षेत्रफलका रूपमा नबुझ्नुहोस्। वडा सीमाना र क्षेत्रफलका लागि आधिकारिक नक्सा/नापी अभिलेखबाट पुष्टि आवश्यक छ।</div>
+        <div class="ward-link-row">
+          <a href="https://www.molungmun.gov.np/sites/molungmun.gov.np/files/Molung%20Map.jpg" target="_blank" rel="noopener">पालिकाको आधिकारिक नक्सा खोल्नुहोस् ↗</a>
+          <a href="https://molungmun.gov.np/ward-offices" target="_blank" rel="noopener">वडा कार्यालय सूची ↗</a>
+        </div>
       </div>
-      <div class="upgrade-grid">
-        <div class="upgrade-stat"><strong>श्रीचौर</strong><span>वडा नाम</span></div>
-        <div class="upgrade-stat"><strong>मोलुङ</strong><span>स्थानीय तह</span></div>
-        <div class="upgrade-stat"><strong>ओखलढुङ्गा</strong><span>जिल्ला</span></div>
-        <div class="upgrade-stat"><strong>कोशी</strong><span>प्रदेश</span></div>
+
+      <div class="upgrade-panel">
+        <h3>२. जनसङ्ख्या र घरपरिवार</h3>
+        <p class="ward-body-copy">राष्ट्रिय जनगणना २०७८ अनुसार वडा नं. ६ मा ५२७ घरपरिवार र २,३२५ जनसङ्ख्या उल्लेख छ। पुरुष १,१६६ (५०.२%), महिला १,१५९ (४९.८%), औसत परिवार आकार ४.४ र लैङ्गिक अनुपात १००.६ रहेको पालिकाको वडागत तालिकामा छ।</p>
+        <div class="upgrade-grid ward-mini-grid">
+          <div class="upgrade-stat"><strong>१,१६६</strong><span>पुरुष · ५०.२%</span></div>
+          <div class="upgrade-stat"><strong>१,१५९</strong><span>महिला · ४९.८%</span></div>
+          <div class="upgrade-stat"><strong>४.४</strong><span>औसत परिवार आकार</span></div>
+          <div class="upgrade-stat"><strong>१००.६</strong><span>लैङ्गिक अनुपात</span></div>
+        </div>
+        <h4>पालिका-स्तरको सन्दर्भ</h4>
+        <p class="ward-body-copy">मोलुङ गाउँपालिकाको कुल जनसङ्ख्या १६,४४० रहेको सोही प्रतिवेदनले राष्ट्रिय जनगणना २०७८ का आधारमा उल्लेख गरेको छ। पालिका-स्तरको लैङ्गिक अनुपात ९५.४ र औसत परिवार आकार ४.० देखाइएको छ। यी पालिका-स्तरका तथ्य हुन्, वडा ६ का छुट्टै तथ्य होइनन्।</p>
+        <div class="upgrade-note">घरपरिवारको पालिका-जम्मा संख्या स्रोतमा फरक देखिन्छ: वडागत तालिकाको जम्मा ४,०६२ छ भने प्रतिवेदनको अर्को सारांश/अनलाइन सूचीमा ४,०६१ वा ४,०६९ पनि भेटिन्छ। वडा ६ को ५२७ घरपरिवार र २,३२५ जनसङ्ख्या भने वडागत तालिकामा स्पष्ट छ। पालिका-जम्मा घरपरिवारलाई कार्यालय/राष्ट्रिय तथ्याङ्क कार्यालयसँग मिलान गर्नुपर्छ।</div>
       </div>
-      <div class="upgrade-panel"><h3>प्रोफाइलका तथ्याङ्क खण्ड</h3><ul class="upgrade-list"><li>जनसङ्ख्या, घरधुरी तथा टोल/बस्ती</li><li>विद्यालय, विद्यार्थी तथा शैक्षिक अवस्था</li><li>स्वास्थ्य संस्था र स्वास्थ्य सेवाको पहुँच</li><li>सडक, पुल, खानेपानी तथा सिँचाइ</li><li>कृषि, पशुपालन, वन तथा स्थानीय उत्पादन</li><li>धार्मिक, सांस्कृतिक तथा पर्यटकीय स्थल</li><li>विपद् जोखिम तथा आपतकालीन सम्पर्क</li></ul><p style="font-size:13px;color:var(--text-muted)">यी खण्डहरूमा प्रमाणित विवरण, स्रोत र अन्तिम अद्यावधिक मिति राख्ने व्यवस्था गरिएको छ।</p></div>
+
+      <div class="upgrade-panel">
+        <h3>३. शिक्षा तथा विद्यालय</h3>
+        <p class="ward-body-copy">पालिका प्रतिवेदनले वडा ६ मा करिब २० विद्यालय भवन रहेको अनुमानात्मक विवरण दिन्छ। भवन संख्या र सञ्चालनमा रहेका विद्यालय संख्या एउटै होइनन्। छुट्टै विद्यालय निर्देशिकामा वडा ६ भनेर स्पष्ट ठेगाना दिइएका विद्यालयहरू तल राखिएका छन्। कक्षा, सञ्चालन अवस्था, विद्यार्थी संख्या र शिक्षक दरबन्दी विद्यालय/CEHRD IEMIS बाट पुनः पुष्टि गर्नुपर्छ।</p>
+        <div class="ward-table-wrap">
+          <table class="upgrade-table ward-data-table">
+            <thead><tr><th>विद्यालय</th><th>प्रकार</th><th>निर्देशिकामा उल्लेखित तह</th><th>स्थान</th></tr></thead>
+            <tbody>
+              <tr><td>कालिका माध्यमिक विद्यालय</td><td>सामुदायिक</td><td>नर्सरी–कक्षा १२</td><td>श्रीचौर, भालुथुम्का</td></tr>
+              <tr><td>चम्पादेवी इङ्लिस बोर्डिङ स्कुल</td><td>संस्थागत</td><td>नर्सरी–कक्षा ८</td><td>श्रीचौर</td></tr>
+              <tr><td>सिंहदेवी आधारभूत विद्यालय, चेप्ते</td><td>सामुदायिक</td><td>नर्सरी–कक्षा ८</td><td>चेप्ते</td></tr>
+              <tr><td>श्रीछुच्चेढुङ्गा आधारभूत विद्यालय</td><td>सामुदायिक</td><td>नर्सरी–कक्षा ३</td><td>श्रीचौर</td></tr>
+              <tr><td>शहीदपेशल आधारभूत विद्यालय</td><td>सामुदायिक</td><td>नर्सरी–कक्षा ५</td><td>यान्दा</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="upgrade-note">थप जाँच गर्नुपर्ने नाम: “सगरमाथा इङ्लिस स्कुल” लाई निर्देशिकाले श्रीचौर, मोलुङ भनेर देखाए पनि वडा नं. ६ स्पष्ट लेखेको छैन। वडा कार्यालय/CEHRD IEMIS बाट वडा र हालको सञ्चालन अवस्था पुष्टि भएपछि मात्र वडा ६ को औपचारिक सूचीमा जोड्नु उपयुक्त हुन्छ। विद्यालय निर्देशिका सरकारी IEMIS होइन; यसलाई दोस्रो स्रोतका रूपमा मात्र प्रयोग गरिएको छ।</div>
+        <p class="ward-body-copy">पालिका शिक्षा योजना २०८१–२०९१ प्रकाशित छ। त्यसलाई आधार मानेर प्रारम्भिक बालविकास, आधारभूत शिक्षा, शिक्षक क्षमता, विद्यालय पूर्वाधार, डिजिटल सिकाइ र सिकाइ उपलब्धि सुधारका कार्यक्रम पालिका/विद्यालयसँग समन्वय गर्न सकिन्छ।</p>
+        <div class="ward-link-row">
+          <a href="https://emis.cehrd.gov.np/" target="_blank" rel="noopener">CEHRD IEMIS / School GIS ↗</a>
+          <a href="https://edusanjal.com/school/local_level/molung/" target="_blank" rel="noopener">मोलुङ विद्यालय निर्देशिका ↗</a>
+          <a href="https://molungmun.gov.np/sites/molungmun.gov.np/files/%E0%A4%97%E0%A4%BE%E0%A4%89%E0%A4%81%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%20%E0%A4%AE%E0%A5%8B%E0%A4%B2%E0%A5%81%E0%A4%99%20%E0%A4%97%E0%A4%BE%E0%A4%उ%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE_0.pdf" target="_blank" rel="noopener">पालिका शिक्षा योजना २०८१–२०९१ ↗</a>
+        </div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>४. स्वास्थ्य, सुरक्षा र सार्वजनिक भवन</h3>
+        <p class="ward-body-copy">मोलुङ गाउँपालिकाको २०८२ अध्ययन प्रतिवेदनले वडा नं. ६ मा वडा कार्यालय भवन १ (श्रीचौर–कञ्ची), प्रहरी चौकी १, “हेल्थ पोस्ट २” र “स्वास्थ्य चौकी १” भनेर छुट्टाछुट्टै उल्लेख गरेको छ। उक्त शब्दावली दोहोरिएको/वर्गीकरण अस्पष्ट हुन सक्ने भएकाले स्वास्थ्य संस्थाको वास्तविक संख्या, नाम, सेवा दिने दिन र जनशक्ति वडा/स्वास्थ्य शाखाबाट पुष्टि गर्नुपर्छ।</p>
+        <ul class="upgrade-list">
+          <li>वडा कार्यालय भवन — १ (प्रतिवेदनअनुसार)</li>
+          <li>प्रहरी चौकी — १ (प्रतिवेदनअनुसार)</li>
+          <li>हेल्थ पोस्ट — २ र स्वास्थ्य चौकी — १ (स्रोतको ягै शब्द; गणना पुनः पुष्टि आवश्यक)</li>
+          <li>चौतारा, कुवा, धारा र प्रतीक्षालयहरू सार्वजनिक संरचनाका रूपमा उल्लेखित</li>
+          <li>मंगलबार हाट लाग्ने स्थानमा बजार/पहुँच सडकको विवरण उल्लेखित</li>
+        </ul>
+        <div class="upgrade-note">स्वास्थ्य सेवा सम्बन्धी हालको सेवा समय, कर्मचारी, औषधि उपलब्धता, एम्बुलेन्स/रेफरल सम्पर्क तथा स्वास्थ्य संस्थाको आधिकारिक नाम अद्यावधिक स्वास्थ्य शाखा र वडा कार्यालयबाट लिनुपर्नेछ। यस पेजमा अपुष्ट फोन नम्बर राखिएको छैन।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>५. सडक तथा यातायात</h3>
+        <p class="ward-body-copy">पालिका अध्ययन प्रतिवेदनको वडा नं. ६ खण्डमा निम्न ११ ग्रामीण कृषि सडक मार्गहरू सूचीकृत छन्। PDF बाट उतारिएका केही स्थाननामको हिज्जे स्थानीय प्रयोगअनुसार फरक हुन सक्छ; सडकको दूरी, ग्राभेल/ढलान/कालोपत्रे अवस्था, वर्षायामको पहुँच र हालको मर्मत अवस्था भने छुट्टै सडक सर्वेक्षणबाट अद्यावधिक गर्नुपर्छ।</p>
+        <ol class="ward-numbered-list">
+          <li>स्वास्थ्य चौकी – पक्कटी मसीने – मेकेबारी</li>
+          <li>मंगलबारे बजार – सेलेले – चेते – नयाँसेन</li>
+          <li>मंगलबारे बजार – सेलेले – तल्लो सेलेले – साडलाखोला</li>
+          <li>मंगलबारे बजार – चेते – दुले – फाल्टेको सिमाना</li>
+          <li>खारी भञ्ज्याङ – आरपोटे – मोरसम</li>
+          <li>तल्लो सेलेले – बलडाँडा – मिरसे गाउँ</li>
+          <li>चुच्चे हुंगा – पतेरी – सल्लेरी – घुमाउने</li>
+          <li>सपिङ – सिङडाँडा – भीमसेनथान</li>
+          <li>चेते – बुद्धिमस</li>
+          <li>पेसलघारी – श्रीवारे – सोलाखर्क – मंगलोरे</li>
+          <li>भालुडुङ्गा – खाडीभञ्ज्याङ – मिरसे – पकर्री</li>
+        </ol>
+        <h4>पुल तथा झोलुङ्गे पुल</h4>
+        <ul class="upgrade-list">
+          <li>सेलेले ट्रस पुल</li>
+          <li>चेते–थरे झोलुङ्गे पुल</li>
+          <li>बीचटोल–दुले–फाल्टे झोलुङ्गे पुल</li>
+          <li>मोल्डु खोला–फाल्टे झोलुङ्गे पुल</li>
+          <li>बर्दी–आखरबोटे झोलुङ्गे पुल</li>
+          <li>बर्दी–पाले झोलुङ्गे पुल</li>
+          <li>खोलाबर्क–पाले झोलुङ्गे पुल</li>
+          <li>दमार–ललेबरी र काटे पुल</li>
+          <li>मिरसे–भोटेबोर झोलुङ्गे पुल</li>
+        </ul>
+        <div class="upgrade-note">यी नाम प्रतिवेदनमा सूचीबद्ध सम्पत्ति/मार्ग हुन्; सबै पुल र सडक अहिले पूर्ण सञ्चालनमा छन् भन्ने वास्तविक-समय प्रमाणीकरण होइन। पुलको अवस्था, भार क्षमता, मर्मत आवश्यकताको इन्जिनियरिङ निरीक्षण गर्नुपर्छ।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>६. खानेपानी, सिँचाइ, ऊर्जा र सञ्चार</h3>
+        <p class="ward-body-copy">२०८२ को पालिका प्रतिवेदनले वडा ६ का बस्तीहरूमा पाइपधाराबाट खानेपानी पुगेको उल्लेख गर्दै तलका ११ मुख्य योजना नाम दिएको छ। पानीको गुणस्तर, निरन्तरता, उपभोक्ता घरधुरी, मुहानको अवस्था र मर्मत समिति भने सोही प्रतिवेदनमा परिमाणसहित खुल्दैन।</p>
+        <div class="ward-table-wrap">
+          <table class="upgrade-table ward-data-table">
+            <thead><tr><th>खानेपानी योजना</th><th>प्रतिवेदनमा उल्लेखित सेवा क्षेत्र/मार्ग</th></tr></thead>
+            <tbody>
+              <tr><td>साड्ले</td><td>मालथुम्क – गुम्बाडाँडा</td></tr>
+              <tr><td>धर्मशाला</td><td>पटकरी – वडा कार्यालय</td></tr>
+              <tr><td>बहिरेखोला</td><td>भालुडुङ्गी – मंगलबारे स्वास्थ्य चौकी</td></tr>
+              <tr><td>मंगलबारे</td><td>चौकी बजार</td></tr>
+              <tr><td>भंगे</td><td>भंगे – श्रीचौर</td></tr>
+              <tr><td>गुफाडाँडा</td><td>घुमाउने – चेते</td></tr>
+              <tr><td>निवारे</td><td>निवारे – चेते</td></tr>
+              <tr><td>तर्के</td><td>तर्के – नयाँबन्स</td></tr>
+              <tr><td>मजुवा</td><td>मजुवा – बुद्धिमस</td></tr>
+              <tr><td>चैते</td><td>नयाँबन – मानेटोल</td></tr>
+              <tr><td>चौकी</td><td>चौकी – दिरिडाँडा – कालिदह</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="upgrade-list">
+          <li><b>सिँचाइ:</b> वडा क्षेत्रमा सिँचाइ कुलो रहेको उल्लेख छ; कुलोको नाम, लम्बाइ, लाभान्वित क्षेत्रफल र उपभोक्ता विवरण खुलेको छैन।</li>
+          <li><b>विद्युत:</b> प्रतिवेदनले सबै बस्तीमा केन्द्रीय प्रसारण लाइन पुगेको उल्लेख गर्छ।</li>
+          <li><b>स्थानीय ऊर्जा:</b> डाँग्रा र चेतेका २ माइक्रो हाइड्रो तथा २ पेल्ट्रिक सेट सञ्चालनमा रहेको प्रतिवेदनमा उल्लेख छ। हालको सञ्चालन क्षमता/अवस्था पुष्टि आवश्यक छ।</li>
+          <li><b>सञ्चार:</b> नेपाल टेलिकम र एनसेल सेवा उपलब्ध रहेको प्रतिवेदनमा उल्लेख छ; प्रत्येक टोलको सिग्नल गुणस्तर अलग-अलग जाँचिएको छैन।</li>
+        </ul>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>७. कृषि, पशुपालन, सहकारी र स्थानीय समूह</h3>
+        <p class="ward-body-copy">वडा ६ मा सिँचाइ कुलो, पानीका मुहान/योजना, ग्रामीण कृषि सडक, मंगलबारको हाटबजार, सामुदायिक समूह र उपभोक्ता सहकारी उपलब्ध स्थानीय आधार हुन्। वडा-विशेष खेती क्षेत्रफल, उत्पादन, पशु संख्या र बजार मूल्यको खुला आधिकारिक परिमाण भेटिएन।</p>
+        <h4>पालिका-स्तरको कृषि सन्दर्भ (वडा ६ को छुट्टै तथ्य होइन)</h4>
+        <ul class="upgrade-list">
+          <li>राष्ट्रिय कृषि गणना २०७८ अनुसार मकै खेती गर्ने कृषक परिवार ३,७०८ र गहुँ खेती गर्ने कृषक परिवार १,७७० भनेर पालिका अध्ययन प्रतिवेदनमा उल्लेख छ।</li>
+          <li>जलवायु परिवर्तनबारे जानकारी भएका कृषक परिवार ३,२३३; उत्पादन घटेको बताउने २,२३३; रोग/कीराको प्रकोप बढेको बताउने २,१४३ परिवार उल्लेख छन्। यी पालिका-स्तरका संख्या हुन्।</li>
+          <li>पालिका वेबसाइटमा आ.व. २०८३/८४ अन्तर्गत सुन्तला/आलु प्रवर्द्धन कार्यक्रमको प्रस्ताव आह्वान सूचना भेटिएको छ; वडा ६ का लागि छुट्टै छनोट/बजेट सुनिश्चित भएको भन्ने होइन।</li>
+        </ul>
+        <h4>२०८२ अध्ययन प्रतिवेदनमा उल्लेखित सहकारी</h4>
+        <ul class="upgrade-list">
+          <li>कालिका उपभोक्ता सहकारी</li>
+          <li>प्रगतिशील उपभोक्ता सहकारी</li>
+        </ul>
+        <h4>समुदायमा आधारित समूह/क्लब (प्रतिवेदनमा उल्लेखित)</h4>
+        <ul class="upgrade-list">
+          <li>समाज सेवा युवा क्लब</li>
+          <li>पकर्री युवा क्लब</li>
+          <li>लागीगाँस आमा समूह (स्वास्थ्य), पशुपति स्वास्थ्य आमा समूह</li>
+          <li>कोसेली, सफासुधार, सहयोग, पोषण, परिश्रम र सक्रिय आमा समूह</li>
+        </ul>
+        <div class="upgrade-note">यी समूह/संस्थाको हालको दर्ता, सक्रियता, सम्पर्क व्यक्ति र सदस्य संख्या अद्यावधिक सूची वडा कार्यालय/सम्बन्धित निकायबाट लिनुपर्छ।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>८. पर्यटन, धार्मिक तथा सांस्कृतिक सम्पदा</h3>
+        <h4>प्रतिवेदनमा सूचीकृत सम्भाव्य पर्यटकीय स्थल</h4>
+        <div class="ward-place-grid">
+          <div class="ward-place-card"><b>तिनतले डाँडा</b><span>दृश्यावलोकनका लागि उपयुक्त अग्लो स्थान</span></div>
+          <div class="ward-place-card"><b>मोडुल खोला संगम</b><span>जलाधार तथा प्राकृतिक दृश्य</span></div>
+          <div class="ward-place-card"><b>घाँसे मैदान</b><span>खुला प्राकृतिक क्षेत्र र जैविक विविधता</span></div>
+        </div>
+        <p class="ward-body-copy">पालिका प्रतिवेदनले यी स्थलहरूमा सडक पहुँच रहेको र जैविक विविधता संरक्षण तथा जिम्मेवार व्यवस्थापन आवश्यक रहेको उल्लेख गर्छ। पदमार्गको लम्बाइ, GPS बिन्दु, जोखिम, होमस्टे/सेवा, पर्यटक संख्या र व्यवस्थापन समितिको विवरण सार्वजनिक स्रोतमा स्पष्ट छैन।</p>
+        <h4>धार्मिक स्थल (पालिका अध्ययन प्रतिवेदन अनुसार)</h4>
+        <ul class="upgrade-list">
+          <li>कालिका देवी</li>
+          <li>धियोतिथ छोगालिड गुम्बा (प्रतिवेदनमा प्रयोग भएको नाम; स्थानीय नाम/हिज्जे पुष्टि गर्नु उपयुक्त)</li>
+          <li>घुमाउने माने — ६ वटा</li>
+          <li>शिव मन्दिर</li>
+          <li>उर्ग छोगालिड गुम्बा (प्रतिवेदनमा प्रयोग भएको नाम)</li>
+        </ul>
+        <h4>मेला/सांस्कृतिक कार्यक्रम</h4>
+        <ul class="upgrade-list">
+          <li>आहालचौरे मेला — वडा नं. ६; प्रतिवेदनले अन्तरपालिका सहभागिता उल्लेख गर्छ।</li>
+          <li>मंसिरे मेला — वडा नं. ६; प्रतिवेदनले अन्तरपालिका सहभागिता उल्लेख गर्छ।</li>
+        </ul>
+        <div class="upgrade-note">मेला लाग्ने ठ्याक्कै मिति/तिथी, स्थलको अवस्थिति, व्यवस्थापन समिति र वार्षिक कार्यक्रम आयोजकसँग पुष्टि गरेर मात्र सार्वजनिक क्यालेन्डर राख्नुपर्छ।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>९. वातावरण, विपद् जोखिम र प्राकृतिक स्रोत</h3>
+        <p class="ward-body-copy">पालिका-स्तरको २०८२ अध्ययन प्रतिवेदनमा वन क्षेत्र करिब ६७%, कृषि क्षेत्र २१%, घाँसे मैदान ५% र निर्माण क्षेत्र ०.९% उल्लेख छ। पालिका-स्तरमा उच्च जोखिम क्षेत्रको अनुमान: बाढी १.०१ वर्ग कि.मि., पहिरो २६.६५ वर्ग कि.मि., आगलागी ८.७६ वर्ग कि.मि. र भूक्षय २.८ वर्ग कि.मि.। यी वडा ६ को छुट्टै जोखिम नक्सा/क्षेत्रफल होइनन्।</p>
+        <div class="upgrade-note">पालिका वेबसाइटमा पहिरो जोखिम अध्ययन (Hazard Mapping) प्रतिवेदन उपलब्ध छ। वडा नं. ६ का जोखिम बस्ती/सडक/मुहानको सूक्ष्म नक्साङ्कन, वर्षायामको पहिरो सूची र आपतकालीन सम्पर्क वडा/पालिका विपद् व्यवस्थापन शाखासँग मिलाएर थप्नुपर्छ।</div>
+        <div class="ward-link-row">
+          <a href="https://molungmun.gov.np/monitoring-report" target="_blank" rel="noopener">पहिरो जोखिम प्रतिवेदन खोज्नुहोस् ↗</a>
+          <a href="https://molungmun.gov.np/publications" target="_blank" rel="noopener">जलाधार तथा अन्य प्रकाशन ↗</a>
+        </div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>१०. आधिकारिक सम्पर्क तथा सरकारी स्रोतहरू</h3>
+        <div class="ward-contact-box">
+          <div><span>वडा नं. ६ — श्रीचौर</span><b>ward6.molungmun@gmail.com</b></div>
+          <div><span>मोलुङ गाउँपालिका कार्यालय</span><b>९८५२८४०५०१</b></div>
+          <div><span>पालिका इमेल</span><b>molungrm@gmail.com</b></div>
+          <div><span>पालिका वेबसाइट</span><b>molungmun.gov.np</b></div>
+        </div>
+        <div class="ward-link-grid">
+          <a href="https://molungmun.gov.np/" target="_blank" rel="noopener"><b>मोलुङ गाउँपालिकाको मुख्य पोर्टल</b><span>सूचना, ऐन, सेवा, कार्यक्रम, प्रतिवेदन</span></a>
+          <a href="https://molungmun.gov.np/ward-offices" target="_blank" rel="noopener"><b>वडा कार्यालयहरूको सूची</b><span>वडा नं. ६ को ईमेलसहित</span></a>
+          <a href="https://molungmun.gov.np/budget-program" target="_blank" rel="noopener"><b>बजेट, नीति तथा कार्यक्रम</b><span>पोर्टलमा देखिएको पछिल्लो वार्षिक बजेट फाइल २०८२/८३</span></a>
+          <a href="https://molungmun.gov.np/income-expenditure" target="_blank" rel="noopener"><b>आय–व्यय विवरण</b><span>आर्थिक वर्ष/महिना अनुसार कागजात खोज्ने</span></a>
+          <a href="https://molungmun.gov.np/reports" target="_blank" rel="noopener"><b>पालिका प्रतिवेदन तथा प्रकाशन</b><span>गाउँ शिक्षा योजना, जलाधार, ग्रन्थचित्र अध्ययन</span></a>
+          <a href="https://molungmun.gov.np/monitoring-report" target="_blank" rel="noopener"><b>अनुगमन तथा जोखिम प्रतिवेदन</b><span>पहिरो जोखिम अध्ययनलगायत</span></a>
+          <a href="https://emis.cehrd.gov.np/" target="_blank" rel="noopener"><b>CEHRD IEMIS</b><span>विद्यालय GIS, स्थानीय तह शिक्षा तथ्याङ्क</span></a>
+          <a href="https://edusanjal.com/school/local_level/molung/" target="_blank" rel="noopener"><b>विद्यालय खोजी निर्देशिका</b><span>दोस्रो स्रोत; विद्यालयको विवरण पुनः पुष्टि गर्नुहोस्</span></a>
+        </div>
+        <div class="upgrade-note">२०८३/८४ का सूचना/कार्यक्रमहरू पालिका पोर्टलमा देखिन्छन्। तर बजेट तथा कार्यक्रमको छुट्टै सूचीमा खोज्दा पछिल्लो स्पष्ट बजेट PDF २०८२/८३ (२५ जुन २०२५ मा प्रकाशित) देखियो। त्यसैले २०८३/८४ को वडा ६-विशेष स्वीकृत बजेट र हालसम्मको खर्च यहाँ अनुमान गरेर राखिएको छैन।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>११. तथ्याङ्कको सीमा र अद्यावधिक गर्नुपर्ने विवरण</h3>
+        <p class="ward-body-copy">वेबसाइटमा उपलब्ध सार्वजनिक सरकारी कागजातमा नदेखिएका वा स्पष्ट नखुलेका तथ्य यस प्रकार छन्। वडा कार्यालयबाट प्रमाणित भएपछि मात्र अद्यावधिक गर्नुहोस्।</p>
+        <ul class="upgrade-list">
+          <li>वडा ६ को छुट्टै क्षेत्रफल, सीमाना GIS बहुभुज र प्रत्येक टोलको जनसङ्ख्या/घरधुरी</li>
+          <li>प्रत्येक सडकको लम्बाइ, सतह, अवस्था, वर्षायाम पहुँच र मर्मत प्राथमिकता</li>
+          <li>प्रत्येक विद्यालयको हालको सञ्चालन, विद्यार्थी संख्या, शिक्षक, भवन/शौचालय/पानी अवस्था</li>
+          <li>स्वास्थ्य संस्थाको सही नाम/प्रकार, जनशक्ति, सेवा समय र एम्बुलेन्स/रेफरल व्यवस्था</li>
+          <li>खानेपानी योजनाको उपभोक्ता घरधुरी, मुहान, पानी परीक्षण, नियमितता र मर्मत समिति</li>
+          <li>सिँचाइ कुलोको लम्बाइ, सिँचित क्षेत्रफल, लाभान्वित कृषक र मौसमी उपलब्धता</li>
+          <li>माइक्रो हाइड्रो/पेल्ट्रिकसेटको हालको सञ्चालन र उत्पादन क्षमता</li>
+          <li>पर्यटकीय स्थलको GPS, पहुँच मार्ग, सुरक्षा, व्यवस्थापन समिति र आगन्तुक संख्या</li>
+          <li>२०८३/८४ को वडा-विशेष स्वीकृत योजना, बजेट, खर्च, ठेक्का र भौतिक प्रगति</li>
+          <li>विपद् जोखिमयुक्त घर/बस्ती, सुरक्षित आश्रयस्थल र आपतकालीन सम्पर्क सूची</li>
+        </ul>
+        <div class="ward-note-foot">स्रोत समीक्षा मिति: ४ डिसेम्बर २०२६ · तथ्याङ्कको आधार: राष्ट्रिय जनगणना २०७८, मोलुङ गाउँपालिकाको अध्ययन प्रतिवेदन २०८२, स्वतः प्रकाशन २०८१/८२, पालिका बजेट/प्रतिवेदन पोर्टल र CEHRD/विद्यालय निर्देशिका।</div>
+      </div>
+
       <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
     </section>
 
+
     <section id="screen-public-dashboard" class="screen">
-      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">सार्वजनिक ड्यासबोर्ड</div></div>
-      <div class="upgrade-panel"><h2 style="margin:0 0 6px">विकास र जवाफदेहिता</h2><p style="margin:0;color:var(--text-muted)">योजना, बजेट, खर्च र प्रगति नागरिकले बुझ्ने गरी सार्वजनिक गर्ने स्थान।</p>
-        <div class="upgrade-note">हाल यो ड्यासबोर्डको संरचनात्मक नमुना हो। आधिकारिक बजेट वा प्रगति तथ्याङ्क जोडिएको छैन। प्रकाशित गर्नुअघि स्वीकृत अभिलेखबाट प्रमाणित गर्नुहोस्।</div>
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">श्रीचौर विकास तथा सार्वजनिक ड्यासबोर्ड</div>
       </div>
-      <div class="upgrade-grid">
-        <div class="upgrade-stat"><strong id="pub-project-count">—</strong><span>प्रकाशित आयोजना</span></div>
-        <div class="upgrade-stat"><strong id="pub-budget-total">—</strong><span>स्वीकृत बजेट</span></div>
-        <div class="upgrade-stat"><strong id="pub-spent-total">—</strong><span>खर्च रकम</span></div>
-        <div class="upgrade-stat"><strong id="pub-updated">—</strong><span>अन्तिम अद्यावधिक</span></div>
+      <div class="upgrade-panel">
+        <div class="ward-profile-kicker">सार्वजनिक तथ्याङ्क · ऐतिहासिक अभिलेख र प्रस्तावित प्राथमिकता अलग-अलग</div>
+        <h2 style="margin:4px 0 8px;">विकास, बजेट र जवाफदेहिता</h2>
+        <p class="ward-body-copy">यस ड्यासबोर्डमा उपलब्ध सरकारी प्रतिवेदनमा पुष्टि भएका ऐतिहासिक तथ्य, हाल उपलब्ध बजेट कागजातको स्थिति र आगामी योजना तर्जुमाका लागि प्रस्तावित प्राथमिकता छुट्याइएको छ। यो Live सरकारी लेखा प्रणाली होइन।</p>
+        <div class="upgrade-note">आ.व. २०८०/८१ को रोजगार कार्यक्रमको रकम ऐतिहासिक खर्च/भुक्तानी हो; यसलाई हालको बजेट वा चालु आयोजना भनेर नबुझ्नुहोस्। चालु आ.व. २०८३/८४ को वडा-विशेष स्वीकृत बजेट, खर्च र प्रगति स्रोतबाट पुष्टि नभएसम्म खाली राखिएको छ।</div>
       </div>
-      <div class="upgrade-panel"><h3>आयोजना प्रगति</h3><div id="pub-project-list">आधिकारिक आयोजना विवरण प्रकाशित भएपछि यहाँ देखिनेछ।</div></div>
+
+      <div class="upgrade-grid ward-metric-grid">
+        <div class="upgrade-stat"><strong>४</strong><span>आ.व. २०८०/८१ मा सम्पन्न/भुक्तानी भएका प्रधानमन्त्री रोजगार कार्यक्रमका आयोजना</span></div>
+        <div class="upgrade-stat"><strong>रु. ५,४९,७२८</strong><span>उक्त कार्यक्रमअन्तर्गत वडा ६ को ऐतिहासिक भुक्तानी</span></div>
+        <div class="upgrade-stat"><strong>११</strong><span>पालिकाको वडा-प्रोफाइलमा सूचीकृत सडक मार्ग</span></div>
+        <div class="upgrade-stat"><strong>११</strong><span>पालिकाको वडा-प्रोफाइलमा नाम दिइएका खानेपानी योजना</span></div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>अभिलेखमा देखिएको पुरानो आयोजना विवरण</h3>
+        <p class="ward-body-copy">पालिका स्वतः प्रकाशन प्रतिवेदनले आ.व. २०८०/८१ को प्रधानमन्त्री रोजगार कार्यक्रमअन्तर्गत वडा ६ मा ४ वटा आयोजना सम्पन्न भई भुक्तानी भएको र आर्थिक प्रगति रु. ५,४९,७२८ उल्लेख गरेको छ। सोही प्रतिवेदनमा निम्न कामहरू नामसहित सूचीबद्ध छन्।</p>
+        <div class="ward-table-wrap">
+          <table class="upgrade-table ward-data-table">
+            <thead><tr><th>ऐतिहासिक आयोजना (आ.व. २०८०/८१)</th><th>प्रतिवेदनको संख्या स्तम्भ</th><th>अभिलेख</th></tr></thead>
+            <tbody>
+              <tr><td>मझुवारे यलुङ खोला सडक मर्मत</td><td>३</td><td>कार्यक्रमको सूचीमा समावेश</td></tr>
+              <tr><td>पैसल गैरा – नयाँ वनसडक स्तरोन्नति</td><td>५</td><td>कार्यक्रमको सूचीमा समावेश</td></tr>
+              <tr><td>सलङ्गे – खोलाखर्क – पैसल गैरा</td><td>२</td><td>कार्यक्रमको सूचीमा समावेश</td></tr>
+              <tr><td>हेल्थपोष्ट हुँदै पत्करी सडक स्तरोन्नति</td><td>५</td><td>कार्यक्रमको सूचीमा समावेश</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="upgrade-note">प्रतिवेदनको उक्त सूचीमा रहेको “संख्या” स्तम्भलाई यहाँ जस्ताको तस्तै देखाइएको छ; त्यसलाई श्रमिक संख्या, लाभग्राही वा लागत भनेर व्याख्या गरिएको छैन। माथिका सूचीबद्ध काम र ४ सम्पन्न आयोजना/रु. ५,४९,७२८ को वार्षिक सारांशलाई एउटै भुक्तानी लाइनमा विभाजन गरिएको होइन।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>बजेट तथा खर्च — हाल उपलब्ध सरकारी अभिलेख</h3>
+        <div class="ward-fact-grid">
+          <div><span>पोर्टलमा पछिल्लो स्पष्ट बजेट PDF</span><b>आ.व. २०८२/८३</b></div>
+          <div><span>प्रकाशन मिति</span><b>२५ जुन २०२५</b></div>
+          <div><span>आ.व. २०८३/८४ को वडा ६ बजेट</span><b>खुलेको छैन / पुष्टि बाँकी</b></div>
+          <div><span>चालु खर्च र भौतिक प्रगति</span><b>आधिकारिक अद्यावधिक आवश्यक</b></div>
+        </div>
+        <p class="ward-body-copy">पालिकाको बजेट पृष्ठमा २०८२/८३ को नीति, कार्यक्रम तथा बजेट दस्तावेज सूचीबद्ध छ। २०८३/८४ शीर्षकमा नयाँ सूचनाहरू भेटिए पनि समीक्षा गरिएको बजेट-सूचीमा वडा ६ को छुट्टै स्वीकृत बजेट/खर्च विवरण भेटिएन। यो रकम शून्य भएको प्रमाण होइन; सार्वजनिक पृष्ठमा स्पष्ट विवरण नदेखिएको अवस्था हो।</p>
+        <div class="ward-link-row">
+          <a href="https://molungmun.gov.np/budget-program" target="_blank" rel="noopener">बजेट तथा कार्यक्रम ↗</a>
+          <a href="https://molungmun.gov.np/income-expenditure" target="_blank" rel="noopener">आय–व्यय विवरण ↗</a>
+          <a href="https://molungmun.gov.np/fiscal-year/%E0%A5%AE%E0%A5%A9%E0%A5%AE%E0%A5%AA" target="_blank" rel="noopener">आ.व. २०८३/८४ का सूचना ↗</a>
+        </div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>श्रीचौर वडा नं. ६ का लागि प्रस्तावित विकास प्राथमिकता — १० बुँदा</h3>
+        <div class="upgrade-note">तलका बुँदा सार्वजनिक तथ्याङ्कको आधारमा तयार गरिएका सुझाव हुन्। यी स्वीकृत बजेट, आधिकारिक आयोजना वा निर्माण सम्झौता होइनन्। लागत/समयसीमा प्राविधिक सर्वेक्षण र गाउँसभाको स्वीकृतिपछि मात्र राख्नुपर्छ।</div>
+        <div class="ward-priority-list">
+          <div><b>१. घरधुरी तथा पूर्वाधारको अद्यावधिक डिजिटल सर्वेक्षण</b><p>टोलगत जनसङ्ख्या, घरधुरी, अपाङ्गता/ज्येष्ठ नागरिक, विद्यालय, स्वास्थ्य, सडक, पानी, सिँचाइ, विपद् जोखिम र सार्वजनिक सम्पत्तिको GPS सहित सूचीकरण।</p><small>सूचक: स्रोत र मिति खुलेको वडा-स्तरीय आधाररेखा तथा सम्पत्ति दर्ता तयार।</small></div>
+          <div><b>२. सडक स्तरोन्नति र वर्षायाम पहुँच</b><p>११ सूचीकृत सडकको लम्बाइ, सतह, नाली, पहिरो/कटान, मर्मत आवश्यकता र एम्बुलेन्स/विद्यालय यातायातको पहुँच मूल्याङ्कन गरी प्राथमिकता क्रम बनाउने।</p><small>सूचक: सडक-वार अवस्था नक्सा, प्राथमिकता सूची र मर्मत सम्पन्नताको सार्वजनिक विवरण।</small></div>
+          <div><b>३. पुल तथा झोलुङ्गे पुल सुरक्षा</b><p>प्रतिवेदनमा नाम दिइएका पुलहरूको प्राविधिक निरीक्षण, रेलिङ/तार/डेक मर्मत, बाढी कटान सुरक्षा र जोखिम सूचना बोर्ड।</p><small>सूचक: पुल निरीक्षण प्रतिवेदन, जोखिम वर्गीकरण र मर्मत अभिलेख।</small></div>
+          <div><b>४. सुरक्षित खानेपानी तथा मुहान संरक्षण</b><p>११ खानेपानी योजनाको उपभोक्ता घरधुरी, पानी परीक्षण, मुहानको संरक्षण, चुहावट, ट्यांकी/लाइन मर्मत र नियमितता जाँच।</p><small>सूचक: प्रत्येक योजनाको कार्यशीलता, पानी गुणस्तर र मर्मत समितिको विवरण।</small></div>
+          <div><b>५. विद्यालय गुणस्तर, डिजिटल पुस्तकालय र बाल शिक्षा</b><p>वडा ६ का विद्यालयको विद्यार्थी/शिक्षक/भवन आधाररेखा, पुस्तकालय, विज्ञान सामग्री, शौचालय, खानेपानी, इन्टरनेट र मोबाइलमैत्री सिकाइ विस्तार।</p><small>सूचक: विद्यालय-वार सुधार योजना, विद्यार्थी उपस्थिती र सिकाइ प्रगति।</small></div>
+          <div><b>६. स्वास्थ्य पहुँच र आपतकालीन सेवा</b><p>स्वास्थ्य चौकी/हेल्थ पोस्टको सही सूची, सेवा समय, जनशक्ति, औषधि, मातृ/बाल स्वास्थ्य तथा रेफरल यातायातको अद्यावधिक।</p><small>सूचक: पुष्टि भएको स्वास्थ्य संस्था सूची र वार्षिक सेवा पहुँच रिपोर्ट।</small></div>
+          <div><b>७. कृषि, पशुपालन र बजार सम्पर्क</b><p>मकै/गहुँ लगायत स्थानीय उत्पादन, पशुपालन, सिँचाइ कुलो, कृषि सडक र मंगलबार हाटबजारलाई उत्पादन संकलन, भण्डारण, सीप तथा बजारसँग जोड्ने।</p><small>सूचक: बाली/पशु/कृषक आधाररेखा, सिंचित क्षेत्र र बजारमा पुगेको उत्पादन।</small></div>
+          <div><b>८. धार्मिक तथा प्रकृति पर्यटन</b><p>तिनतले डाँडा, मोडुल खोला संगम, घाँसे मैदान, कालिका देवी, गुम्बा, माने तथा स्थानीय मेलाका लागि पदमार्ग, सूचना बोर्ड, फोहोर व्यवस्थापन र जैविक विविधता संरक्षण।</p><small>सूचक: स्थल सूची/GPS, संरक्षण योजना, आगन्तुक तथा स्थानीय लाभको रेकर्ड।</small></div>
+          <div><b>९. विपद् प्रतिरोधी बस्ती, वन र ऊर्जा</b><p>पालिका Hazard Mapping बाट वडा ६ का जोखिम स्थल छुट्याउने, ढल/पानी निकास, पहिरो रोकथाम, आगलागी तयारी, वन/मुहान संरक्षण र स्थानीय ऊर्जा संरचनाको अवस्था जाँच।</p><small>सूचक: वडा-स्तरीय जोखिम नक्सा, पूर्वसूचना/आपतकालीन योजना र संरक्षण कार्य।</small></div>
+          <div><b>१०. पारदर्शी डिजिटल वडा र सार्वजनिक लेखाजोखा</b><p>अनलाइन नागरिक सेवा, सेवा ट्र्याकिङ, सार्वजनिक सूचना, बजेट/आयोजना प्रगति, सार्वजनिक सुनुवाइ, गुनासो र सामाजिक जवाफदेहितालाई एउटै पोर्टलमा क्रमबद्ध गर्ने।</p><small>सूचक: अद्यावधिक सूचना, सेवा समय, गुनासो समाधान र आयोजना-वार खर्च/प्रगति प्रकाशन।</small></div>
+        </div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>कार्यान्वयनको प्रस्तावित चरण</h3>
+        <div class="ward-phase-grid">
+          <div><b>पहिलो १०० दिन</b><p>टोलगत सर्वेक्षण, विद्यालय/स्वास्थ्य/पानी/सडक/पुलको सूची, जोखिम स्थल पहिचान, चालु बजेट र अपूरा योजनाको अभिलेख संकलन।</p></div>
+          <div><b>पहिलो–दोस्रो वर्ष</b><p>अत्यावश्यक सडक/पुल मर्मत, खानेपानी गुणस्तर र मर्मत, विद्यालय/स्वास्थ्य संस्थाको आधारभूत सुधार।</p></div>
+          <div><b>तेस्रो–चौथो वर्ष</b><p>कृषि उत्पादन र बजार सम्पर्क, पर्यटन र सम्पदा संरक्षण, डिजिटल शिक्षा तथा सीप विकास विस्तार।</p></div>
+          <div><b>पाँचौँ वर्ष</b><p>स्वतन्त्र मूल्याङ्कन, आयोजना सम्पन्नता, मर्मत कोष/समिति, सार्वजनिक लेखापरीक्षण र आगामी योजना तयारी।</p></div>
+        </div>
+        <div class="upgrade-note">सम्भावित लगानी स्रोत: गाउँपालिका वार्षिक बजेट, संघ/प्रदेश समपूरक वा विशेष अनुदान, क्षेत्रगत कार्यक्रम (शिक्षा/स्वास्थ्य/कृषि/रोजगार/सिँचाइ), समुदाय/उपभोक्ता समिति तथा विकास साझेदारी। यी सम्भावित स्रोत मात्र हुन्; कुनै रकम वा अनुदान स्वीकृत भएको दाबी होइन।</div>
+      </div>
+
+      <div class="upgrade-panel">
+        <h3>आधिकारिक कागजात र डेटा पोर्टल</h3>
+        <div class="ward-link-grid">
+          <a href="https://molungmun.gov.np/sites/molungmun.gov.np/files/Molung%20RM%20Report%20Final_0.pdf" target="_blank" rel="noopener"><b>मोलुङ गाउँपालिका अध्ययन प्रतिवेदन २०८२</b><span>जनसङ्ख्या, भूगोल, वडा पूर्वाधार, सडक, पानी, संस्कृति, पर्यटन</span></a>
+          <a href="https://molungmun.gov.np/sites/molungmun.gov.np/files/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A4%83%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6%E0%A4%A8%20%28Pro-active%20Disclosure%29%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7-%E0%A5%A6%E0%A5%AA-%E0%A5%A6%E0%A5%A7%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%BF%20%E0%A4%A8%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A7-%E0%A5%A6%E0%A5%AF-%E0%A5%A8%E0%A5%AF%20%E0%A4%97%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A5%A4.pdf" target="_blank" rel="noopener"><b>वडा ६ स्वतः प्रकाशन २०८१/८२</b><span>सेवा/कार्यक्रम प्रगति र प्रधानमन्त्री रोजगार कार्यक्रम</span></a>
+          <a href="https://molungmun.gov.np/reports" target="_blank" rel="noopener"><b>प्रतिवेदन तथा गाउँ शिक्षा योजना</b><span>शिक्षा योजना २०८१–२०९१ लगायत</span></a>
+          <a href="https://molungmun.gov.np/publications" target="_blank" rel="noopener"><b>प्रकाशन तथा अध्ययन</b><span>जलाधार योजना, भू-जोखिम तथा अन्य स्रोत</span></a>
+          <a href="https://molungmun.gov.np/monitoring-report" target="_blank" rel="noopener"><b>अनुगमन तथा Hazard Mapping</b><span>पहिरो जोखिम अध्ययन प्रतिवेदन</span></a>
+          <a href="https://emis.cehrd.gov.np/" target="_blank" rel="noopener"><b>CEHRD IEMIS</b><span>विद्यालय GIS र शिक्षा तथ्याङ्क</span></a>
+        </div>
+        <div class="ward-note-foot">तथ्याङ्कको स्थिति: “ऐतिहासिक/प्रतिवेदनमा उल्लेखित” भनेको उक्त स्रोत प्रकाशित भएको समयको अभिलेख हो; स्वतः हालको अवस्था होइन। चालु आयोजना, रकम, खर्च र भौतिक प्रगति वडा/पालिका कार्यालयबाट अद्यावधिक गरी मात्र सार्वजनिक गर्नुपर्छ।</div>
+      </div>
+
       <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
     </section>
 
@@ -11678,17 +12052,16 @@ body{top:0!important}
       try { localStorage.setItem("shreechaur_" + key, JSON.stringify(value)); return true; }
       catch (e) { showToast("ब्राउजरमा सुरक्षित गर्न सकिएन"); return false; }
     }
-    function renderWardProfile() {}
+    function renderWardProfile() {
+      // Static, source-linked public ward profile. Do not fabricate missing fields.
+      var page = document.getElementById("screen-ward-profile");
+      if (page) page.setAttribute("data-profile-reviewed", "2026-12-04");
+    }
     function renderPublicDashboard() {
-      var projects = readWardLocal("projects", []);
-      var fmt = function(n){ return Number(n||0).toLocaleString("en-IN"); };
-      var count = document.getElementById("pub-project-count");
-      if (!count) return;
-      count.textContent = fmt(projects.length);
-      document.getElementById("pub-budget-total").textContent = projects.length ? "रु. " + fmt(projects.reduce(function(a,p){return a+Number(p.budget||0)},0)) : "—";
-      document.getElementById("pub-spent-total").textContent = projects.length ? "रु. " + fmt(projects.reduce(function(a,p){return a+Number(p.spent||0)},0)) : "—";
-      document.getElementById("pub-updated").textContent = projects.length ? (new Date().toLocaleDateString("ne-NP")) : "—";
-      document.getElementById("pub-project-list").innerHTML = projects.length ? projects.map(function(p){return '<div style="padding:10px 0;border-bottom:1px solid #e5e7eb"><strong>'+escapeHtml(p.title||"आयोजना")+'</strong><div style="font-size:12px;color:#64748b">स्थिति: '+escapeHtml(p.status||"अद्यावधिक हुन बाँकी")+'</div></div>'}).join("") : "आधिकारिक आयोजना विवरण प्रकाशित भएपछि यहाँ देखिनेछ।";
+      // The public dashboard intentionally shows only source-backed historical figures.
+      // Current ward budgets are not filled until approved records are published.
+      var page = document.getElementById("screen-public-dashboard");
+      if (page) page.setAttribute("data-dashboard-reviewed", "2026-12-04");
     }
     function renderAdminWorkspace() {
       // Fail closed: the protected admin workspace is populated only by Firebase after role verification.
