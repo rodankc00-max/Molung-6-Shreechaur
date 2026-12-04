@@ -2814,6 +2814,24 @@
     .cl-feedback { font-size: 24px; font-weight: 800; min-height: 36px; margin-top: 12px; }
     @keyframes clPop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
     .cl-pop { animation: clPop 0.28s ease; }
+  
+/* === Shreechaur upgrade layer: preserves the original visual system === */
+.upgrade-panel{margin:12px 0;padding:16px;border-radius:18px;background:var(--card-bg,#fff);box-shadow:var(--flat-shadow,0 5px 16px rgba(0,0,0,.08));border:1px solid var(--border,#e5e7eb)}
+.upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.upgrade-stat{padding:14px;border-radius:14px;background:var(--surface,#f1f5f9);min-width:0}
+.upgrade-stat strong{display:block;font-size:21px;color:var(--text-main,#0f172a)}
+.upgrade-stat span{font-size:12px;color:var(--text-muted,#64748b)}
+.upgrade-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.upgrade-actions button{flex:1;min-width:135px}
+.upgrade-note{font-size:12px;line-height:1.65;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px;margin:10px 0}
+.upgrade-list{padding-left:20px;line-height:1.8}
+.upgrade-form{display:grid;gap:9px}
+.upgrade-form input,.upgrade-form textarea,.upgrade-form select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:#0f172a}
+.upgrade-table{width:100%;border-collapse:collapse;font-size:13px}
+.upgrade-table th,.upgrade-table td{padding:9px 7px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+.upgrade-table th{background:#eff6ff}
+@media(min-width:700px){.upgrade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
   </style>
 </head>
 <body>
@@ -9989,7 +10007,7 @@ body{top:0!important}
 
       <div id="app-form-wrapper" class="neu-card form-card">
         <div class="form-hint">
-          ✍️ नेपाली वा अङ्ग्रेजीमा स्पष्ट विवरण भरेर पठाउनुहोला। Firebase आधारित सुरक्षित दर्ता प्रणाली परीक्षणपछि सञ्चालन हुनेछ। हाल यो प्रोटोटाइपबाट वास्तविक वा संवेदनशील निवेदन नपठाउनुहोस्।
+          ✍️ नेपाली वा अङ्ग्रेजीमा स्पष्ट विवरण भरेर पठाउनुहोला। अनलाइन दर्ता सेवा सक्रिय भएमा निवेदन कार्यालयमा पठाइनेछ। सेवा जडान नभएमा निवेदनको प्रिन्ट/ड्राफ्ट मात्र तयार गर्न सकिन्छ।
         </div>
 
         <form id="online-app-form" novalidate>
@@ -10091,6 +10109,7 @@ body{top:0!important}
           <button id="app-submit-btn" type="submit" class="neu-btn neu-btn-primary submit-btn-full">
             📨 निवेदन पठाउनुहोस्
           </button>
+          <button type="button" class="neu-btn" style="width:100%;margin-top:9px" onclick="printApplicationDraft()">🖨️ निवेदन PDF / प्रिन्ट तयार गर्नुहोस्</button>
         </form>
       </div>
 
@@ -10189,6 +10208,52 @@ body{top:0!important}
     <!-- ========================================================================
          SCREEN DYNAMIC: BUTTONS 6-19, 21, 22, 23 & 24 (LOCAL JSON MODULES)
          ======================================================================== -->
+
+    <!-- DIGITAL WARD UPGRADE: profile, public dashboard and admin workspace -->
+    <section id="screen-ward-profile" class="screen">
+      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">डिजिटल वडा प्रोफाइल</div></div>
+      <div class="upgrade-panel">
+        <h2 style="margin:0 0 6px">मोलुङ गाउँपालिका · वडा नं. ६ श्रीचौर</h2>
+        <p style="margin:0;color:var(--text-muted)">नागरिक, भूगोल, पूर्वाधार र स्थानीय सम्भावनाको तथ्यमा आधारित परिचय</p>
+        <div class="upgrade-note">तथ्याङ्क अद्यावधिक गर्न वडा कार्यालयबाट प्रमाणित विवरण आवश्यक हुन्छ। खाली/अप्रमाणित विवरणलाई अनुमान गरेर सार्वजनिक गरिएको छैन।</div>
+      </div>
+      <div class="upgrade-grid">
+        <div class="upgrade-stat"><strong>श्रीचौर</strong><span>वडा नाम</span></div>
+        <div class="upgrade-stat"><strong>मोलुङ</strong><span>स्थानीय तह</span></div>
+        <div class="upgrade-stat"><strong>ओखलढुङ्गा</strong><span>जिल्ला</span></div>
+        <div class="upgrade-stat"><strong>कोशी</strong><span>प्रदेश</span></div>
+      </div>
+      <div class="upgrade-panel"><h3>प्रोफाइलका तथ्याङ्क खण्ड</h3><ul class="upgrade-list"><li>जनसङ्ख्या, घरधुरी तथा टोल/बस्ती</li><li>विद्यालय, विद्यार्थी तथा शैक्षिक अवस्था</li><li>स्वास्थ्य संस्था र स्वास्थ्य सेवाको पहुँच</li><li>सडक, पुल, खानेपानी तथा सिँचाइ</li><li>कृषि, पशुपालन, वन तथा स्थानीय उत्पादन</li><li>धार्मिक, सांस्कृतिक तथा पर्यटकीय स्थल</li><li>विपद् जोखिम तथा आपतकालीन सम्पर्क</li></ul><p style="font-size:13px;color:var(--text-muted)">यी खण्डहरूमा प्रमाणित विवरण, स्रोत र अन्तिम अद्यावधिक मिति राख्ने व्यवस्था गरिएको छ।</p></div>
+      <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
+    </section>
+
+    <section id="screen-public-dashboard" class="screen">
+      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">सार्वजनिक ड्यासबोर्ड</div></div>
+      <div class="upgrade-panel"><h2 style="margin:0 0 6px">विकास र जवाफदेहिता</h2><p style="margin:0;color:var(--text-muted)">योजना, बजेट, खर्च र प्रगति नागरिकले बुझ्ने गरी सार्वजनिक गर्ने स्थान।</p>
+        <div class="upgrade-note">हाल यो ड्यासबोर्डको संरचनात्मक नमुना हो। आधिकारिक बजेट वा प्रगति तथ्याङ्क जोडिएको छैन। प्रकाशित गर्नुअघि स्वीकृत अभिलेखबाट प्रमाणित गर्नुहोस्।</div>
+      </div>
+      <div class="upgrade-grid">
+        <div class="upgrade-stat"><strong id="pub-project-count">—</strong><span>प्रकाशित आयोजना</span></div>
+        <div class="upgrade-stat"><strong id="pub-budget-total">—</strong><span>स्वीकृत बजेट</span></div>
+        <div class="upgrade-stat"><strong id="pub-spent-total">—</strong><span>खर्च रकम</span></div>
+        <div class="upgrade-stat"><strong id="pub-updated">—</strong><span>अन्तिम अद्यावधिक</span></div>
+      </div>
+      <div class="upgrade-panel"><h3>आयोजना प्रगति</h3><div id="pub-project-list">आधिकारिक आयोजना विवरण प्रकाशित भएपछि यहाँ देखिनेछ।</div></div>
+      <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
+    </section>
+
+    <section id="screen-admin-workspace" class="screen">
+      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">प्रशासनिक कार्यक्षेत्र</div></div>
+      <div class="upgrade-panel"><h2 style="margin:0 0 6px">Admin Panel — संरचनात्मक नमुना</h2><p style="margin:0;color:var(--text-muted)">कर्मचारीका लागि प्रस्तावित व्यवस्थापन स्क्रिन।</p><div class="upgrade-note">सुरक्षा सूचना: यो HTML प्रोटोटाइपमा वास्तविक प्रमाणीकरण वा साझा डाटाबेस छैन। यहाँको स्थानीय डाटा यही ब्राउजरमा मात्र रहन्छ। वास्तविक सरकारी प्रयोगअघि सर्भर-साइड लगइन, भूमिका-आधारित अनुमति, अडिट लग र ब्याकअप अनिवार्य रूपमा जडान गर्नुपर्छ।</div></div>
+      <div class="upgrade-grid">
+        <div class="upgrade-stat"><strong id="admin-app-count">०</strong><span>यस ब्राउजरमा सुरक्षित ड्राफ्ट</span></div>
+        <div class="upgrade-stat"><strong id="admin-notice-count">०</strong><span>स्थानीय सूचना</span></div>
+      </div>
+      <div class="upgrade-panel"><h3>सूचना ड्राफ्ट थप्नुहोस्</h3><form class="upgrade-form" onsubmit="saveLocalWardNotice(event)"><input id="local-notice-title" required maxlength="120" placeholder="सूचनाको शीर्षक"/><textarea id="local-notice-body" required rows="4" maxlength="2000" placeholder="सूचनाको विवरण"></textarea><button class="neu-btn neu-btn-primary" type="submit">यस ब्राउजरमा ड्राफ्ट सुरक्षित गर्नुहोस्</button></form><div id="local-notice-list" style="margin-top:12px"></div></div>
+      <div class="upgrade-panel"><h3>प्रणालीमा आवश्यक प्रशासनिक मोड्युल</h3><ul class="upgrade-list"><li>आवेदन दर्ता, वर्गीकरण र कर्मचारीलाई जिम्मेवारी दिने</li><li>स्वीकृति/फिर्ता/थप कागजात माग्ने अवस्था</li><li>डिजिटल बडापत्र र सेवा शुल्क अद्यावधिक</li><li>योजना, बजेट र प्रगति विवरण प्रकाशित गर्ने</li><li>प्रयोगकर्ता भूमिका, अडिट लग र ब्याकअप</li></ul></div>
+      <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
+    </section>
+
     <section id="screen-dynamic" class="screen">
       <div class="neu-card sub-topbar">
         <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
@@ -10313,7 +10378,10 @@ body{top:0!important}
       { id: 25, title: "खेलकुद सामग्रीहरू", icon: "⚽", live: true,  action: "dyn_25" },
       { id: 27, title: "बाल सिकाइ", icon: "🧸", live: true,  action: "childlearn" },
       { id: 28, title: "सीप तथा सेवा (अर्डर)", icon: "🛠️", live: true,  action: "dyn_28" },
-      { id: 26, title: "ई-लर्निङ", icon: "💻", live: true,  action: "elearning" }
+      { id: 26, title: "ई-लर्निङ", icon: "💻", live: true,  action: "elearning" },
+      { id: 29, title: "डिजिटल वडा प्रोफाइल", icon: "🏘️", live: true, action: "wardprofile" },
+      { id: 30, title: "सार्वजनिक विकास ड्यासबोर्ड", icon: "📈", live: true, action: "publicdashboard" },
+      { id: 31, title: "प्रशासनिक कार्यक्षेत्र", icon: "🛡️", live: true, action: "adminworkspace" }
     ];
 
     var WADAPATRA_CATEGORIES = [
@@ -10925,6 +10993,56 @@ body{top:0!important}
     /* ==========================================================================
        8. HOME SCREEN RENDERER & CONTINUOUS PIXEL-EXACT WORD-BY-WORD NOTICE TICKER
        ========================================================================== */
+
+    /* Digital ward upgrade: prototype-only local storage helpers */
+    function readWardLocal(key, fallback) {
+      try { var v = localStorage.getItem("shreechaur_" + key); return v ? JSON.parse(v) : fallback; }
+      catch (e) { return fallback; }
+    }
+    function writeWardLocal(key, value) {
+      try { localStorage.setItem("shreechaur_" + key, JSON.stringify(value)); return true; }
+      catch (e) { showToast("ब्राउजरमा सुरक्षित गर्न सकिएन"); return false; }
+    }
+    function renderWardProfile() {}
+    function renderPublicDashboard() {
+      var projects = readWardLocal("projects", []);
+      var fmt = function(n){ return Number(n||0).toLocaleString("en-IN"); };
+      var count = document.getElementById("pub-project-count");
+      if (!count) return;
+      count.textContent = fmt(projects.length);
+      document.getElementById("pub-budget-total").textContent = projects.length ? "रु. " + fmt(projects.reduce(function(a,p){return a+Number(p.budget||0)},0)) : "—";
+      document.getElementById("pub-spent-total").textContent = projects.length ? "रु. " + fmt(projects.reduce(function(a,p){return a+Number(p.spent||0)},0)) : "—";
+      document.getElementById("pub-updated").textContent = projects.length ? (new Date().toLocaleDateString("ne-NP")) : "—";
+      document.getElementById("pub-project-list").innerHTML = projects.length ? projects.map(function(p){return '<div style="padding:10px 0;border-bottom:1px solid #e5e7eb"><strong>'+escapeHtml(p.title||"आयोजना")+'</strong><div style="font-size:12px;color:#64748b">स्थिति: '+escapeHtml(p.status||"अद्यावधिक हुन बाँकी")+'</div></div>'}).join("") : "आधिकारिक आयोजना विवरण प्रकाशित भएपछि यहाँ देखिनेछ।";
+    }
+    function renderAdminWorkspace() {
+      var apps = readWardLocal("applicationDrafts", []);
+      var notices = readWardLocal("notices", []);
+      document.getElementById("admin-app-count").textContent = toNepaliDigits(apps.length);
+      document.getElementById("admin-notice-count").textContent = toNepaliDigits(notices.length);
+      document.getElementById("local-notice-list").innerHTML = notices.length ? notices.map(function(n,i){return '<div style="padding:9px;border-bottom:1px solid #e5e7eb"><strong>'+escapeHtml(n.title)+'</strong><p style="margin:4px 0;font-size:13px">'+escapeHtml(n.body)+'</p><button type="button" class="neu-btn" onclick="deleteLocalWardNotice('+i+')">ड्राफ्ट हटाउनुहोस्</button></div>'}).join("") : '<p style="color:#64748b;font-size:13px">अहिलेसम्म स्थानीय ड्राफ्ट छैन।</p>';
+    }
+    function saveLocalWardNotice(e) {
+      e.preventDefault();
+      var title = document.getElementById("local-notice-title").value.trim();
+      var body = document.getElementById("local-notice-body").value.trim();
+      if (!title || !body) return;
+      var notices = readWardLocal("notices", []);
+      notices.unshift({title:title,body:body,createdAt:new Date().toISOString()});
+      if (writeWardLocal("notices", notices)) {
+        document.getElementById("local-notice-title").value = "";
+        document.getElementById("local-notice-body").value = "";
+        renderAdminWorkspace();
+        showToast("यो ब्राउजरमा ड्राफ्ट सुरक्षित भयो");
+      }
+    }
+    function deleteLocalWardNotice(i) {
+      var notices = readWardLocal("notices", []);
+      notices.splice(i,1);
+      writeWardLocal("notices", notices);
+      renderAdminWorkspace();
+    }
+
     function renderHomeGrid(filterQuery) {
       var q = (filterQuery || "").trim().toLowerCase();
       var container = document.getElementById("home-grid");
@@ -10981,6 +11099,9 @@ body{top:0!important}
       if (btn.action === "childlearn") return openChildLearn();
       if (btn.action === "application") return openApplication();
       if (btn.action === "feedback") return openFeedback();
+      if (btn.action === "wardprofile") { renderWardProfile(); return showScreen("screen-ward-profile"); }
+      if (btn.action === "publicdashboard") { renderPublicDashboard(); return showScreen("screen-public-dashboard"); }
+      if (btn.action === "adminworkspace") { return adminLogin(); }
       if (btn.action && btn.action.indexOf("dyn_") === 0) {
         return openDynamicModule(id);
       }
@@ -11645,8 +11766,9 @@ body{top:0!important}
       loadNotices(false);
     }
 
-    async function loadNotices(forceRefresh) {
+    function loadNotices(forceRefresh) {
       var bodyEl = document.getElementById("notices-list-body");
+
       if (!forceRefresh) {
         try {
           var cached = localStorage.getItem("ward03_notices_cache");
@@ -11660,131 +11782,68 @@ body{top:0!important}
         } catch (e) {}
       }
 
-      if (!state.noticesCache.length || forceRefresh) {
-        bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>Firebase बाट सूचना लोड हुँदैछ...</div>';
-      }
-
-      try {
-        if (!window.firebaseWardLoadPublicNotices) {
-          throw new Error("FIREBASE_SDK_NOT_READY");
-        }
-        var normalized = await window.firebaseWardLoadPublicNotices();
-        state.noticesCache = normalized;
-        try { localStorage.setItem("ward03_notices_cache", JSON.stringify(normalized)); } catch (e) {}
-        renderNoticesList(normalized);
-        if (forceRefresh) showToast("Firebase का सूचना ताजा गरियो!");
-      } catch (error) {
-        console.error("Firebase notice load failed:", error);
-        if (!state.noticesCache.length) {
-          bodyEl.innerHTML =
-            '<div class="neu-card state-box">' +
-              '<div style="font-size:28px;margin-bottom:8px;">⚠️</div>' +
-              'सूचना लोड गर्न सकिएन। Firebase SDK, प्रकाशित सूचना र Security Rules जाँच गर्नुहोस्।' +
-              '<div style="margin-top:12px;"><button type="button" class="neu-btn" style="padding:9px 16px;color:#2563eb;" onclick="loadNotices(true)">↻ पुन: प्रयास गर्नुहोस्</button></div>' +
-            '</div>';
-        }
-      }
-    }
-
-    /* ---- ADMIN: नयाँ सूचना थप्ने (पासवर्ड सहित) ---- */
-    function getLocalNotices() {
-      try { var a = JSON.parse(localStorage.getItem("ward03_local_notices") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
-    }
-    function saveLocalNotices(a) {
-      try { localStorage.setItem("ward03_local_notices", JSON.stringify(a)); } catch (e) {}
-    }
-    function adminLogin() {
-      if (!window.firebaseWardSignIn) {
-        showToast("Firebase SDK तयार भएको छैन। इन्टरनेट र Config जाँच गर्नुहोस्।");
+      if (!isAppsScriptConfigured() && getLocalNotices().length) {
+        renderNoticesList([]);
         return;
       }
-      openModal("🔐 वडा Admin Login", 
-        '<p style="margin:0 0 12px;color:#475569;font-size:13px;">Firebase Authentication मा दर्ता गरिएको Admin Email र Password प्रयोग गर्नुहोस्।</p>' +
-        '<label style="display:block;font-size:13px;font-weight:700;margin-bottom:5px;">Admin Email</label>' +
-        '<input id="firebase-admin-email" type="email" autocomplete="username" placeholder="admin@example.com" style="width:100%;padding:11px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font:inherit;" />' +
-        '<label style="display:block;font-size:13px;font-weight:700;margin-bottom:5px;">Password</label>' +
-        '<input id="firebase-admin-password" type="password" autocomplete="current-password" placeholder="Firebase Admin Password" style="width:100%;padding:11px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font:inherit;" />' +
-        '<button type="button" class="neu-btn neu-btn-primary" style="width:100%;padding:11px;" onclick="submitFirebaseAdminLogin()">🔐 सुरक्षित Login</button>' +
-        '<p style="margin:10px 0 0;font-size:11px;color:#64748b;">भूमिका Firestore को staff/{UID} कागजातबाट जाँच गरिन्छ। केवल active admin खाताले प्रवेश पाउँछ।</p>');
-    }
-
-    async function submitFirebaseAdminLogin() {
-      var emailEl = document.getElementById("firebase-admin-email");
-      var passwordEl = document.getElementById("firebase-admin-password");
-      var email = emailEl ? emailEl.value.trim() : "";
-      var password = passwordEl ? passwordEl.value : "";
-      if (!email || !password) { showToast("Email र Password दुवै आवश्यक छन्।"); return; }
-      try {
-        await window.firebaseWardSignIn(email, password);
-        closeModal();
-        showToast("Admin Login सफल भयो!");
-        openAdminPanel();
-      } catch (error) {
-        console.error("Admin sign-in failed:", error);
-        var msg = error && error.code === "auth/invalid-credential"
-          ? "Email वा Password मिलेन।"
-          : (error && error.message === "ADMIN_ROLE_MISSING" ? "यो खातालाई Firestore मा active admin अधिकार दिइएको छैन।" : "Login असफल भयो। खाता, नेटवर्क र Firebase सेटअप जाँच गर्नुहोस्।");
-        showToast(msg);
+      if (!isAppsScriptConfigured()) {
+        bodyEl.innerHTML =
+          '<div class="neu-card state-box">' +
+            '<div style="font-size:32px; margin-bottom:8px;">⚙️</div>' +
+            'सूचनाहरू देखाउन कृपया <strong>index.html</strong> को माथि <strong>APPS_SCRIPT_URL</strong> राख्नुहोस्।' +
+          '</div>';
+        return;
       }
-    }
 
-    function openAdminPanel() {
-      openModal("🔐 Admin — नयाँ सूचना प्रकाशित गर्नुहोस्",
-        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">' +
-          '<span style="font-size:12px;color:#15803d;font-weight:800;">✓ Firebase Admin Session</span>' +
-          '<button type="button" class="neu-btn" style="padding:7px 10px;" onclick="firebaseWardAdminLogout()">लगआउट</button>' +
-        '</div>' +
-        '<label style="display:block;font-size:13px;font-weight:700;margin-bottom:5px;">सूचनाको शीर्षक</label>' +
-        '<input id="adm-title" type="text" maxlength="150" placeholder="सूचनाको शीर्षक" style="width:100%;padding:10px;margin-bottom:9px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px;box-sizing:border-box;" />' +
-        '<label style="display:block;font-size:13px;font-weight:700;margin-bottom:5px;">विस्तृत विवरण</label>' +
-        '<textarea id="adm-body" rows="5" maxlength="5000" placeholder="सूचनाको विस्तृत विवरण" style="width:100%;padding:10px;margin-bottom:9px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px;box-sizing:border-box;"></textarea>' +
-        '<label style="display:block;margin-bottom:12px;font-size:14px;"><input id="adm-urgent" type="checkbox" /> जरुरी सूचना</label>' +
-        '<button type="button" class="neu-btn neu-btn-primary" style="width:100%;padding:11px;font-weight:800;" onclick="adminSaveNotice()">✅ Firebase मा प्रकाशित गर्नुहोस्</button>' +
-        '<p style="margin:10px 0 0;font-size:11px;color:#64748b;">प्रकाशित सूचना Firebase Firestore मा सुरक्षित हुन्छ र सार्वजनिक सूचना पाटीमा देखिन्छ।</p>');
-    }
-
-    async function adminSaveNotice() {
-      var titleEl = document.getElementById("adm-title");
-      var bodyEl = document.getElementById("adm-body");
-      var urgentEl = document.getElementById("adm-urgent");
-      var title = titleEl ? titleEl.value.trim() : "";
-      var body = bodyEl ? bodyEl.value.trim() : "";
-      if (!title) { showToast("शीर्षक आवश्यक छ।"); return; }
-      if (!window.firebaseWardPublishNotice) { showToast("Firebase SDK तयार छैन।"); return; }
-      var urgent = !!(urgentEl && urgentEl.checked);
-      var d = new Date();
-      var dateStr = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-      try {
-        await window.firebaseWardPublishNotice({ title: title, body: body, urgent: urgent, date: dateStr });
-        closeModal();
-        showToast("सूचना Firebase मा प्रकाशित भयो!");
-        loadNotices(true);
-      } catch (error) {
-        console.error("Notice publish failed:", error);
-        showToast("सूचना प्रकाशित भएन। Admin Role र Security Rules जाँच गर्नुहोस्।");
+      if (!state.noticesCache.length || forceRefresh) {
+        bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>सूचनाहरू लोड हुँदैछ...</div>';
       }
+
+      fetch(APP_CONFIG.APPS_SCRIPT_URL + "?action=getNotices")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var rows = (data && Array.isArray(data.notices)) ? data.notices : (Array.isArray(data) ? data : []);
+          var normalized = rows
+            .filter(function (r) { return r && String(r.content || r.text || "").trim(); })
+            .map(function (r, idx) {
+              var fullText = String(r.content || r.text || "").replace(/\r\n/g, "\n").trim();
+              var parts = fullText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+              var title = parts.length > 0 ? parts[0] : fullText.substring(0, 70);
+              if (parts.length === 1 && title.length > 80) {
+                title = title.substring(0, 78) + "...";
+              }
+              return {
+                sn: r.sn || (idx + 1),
+                title: title,
+                fullText: fullText,
+                paragraphs: parts.length > 1 ? parts.slice(1) : [fullText],
+                date: r.date || "",
+                urgent: String(r.type || r.urgent || "").toUpperCase().indexOf("URGENT") !== -1
+              };
+            })
+            .reverse();
+
+          state.noticesCache = normalized;
+          try { localStorage.setItem("ward03_notices_cache", JSON.stringify(normalized)); } catch (e) {}
+          renderNoticesList(normalized);
+          if (forceRefresh) showToast("सूचनाहरू ताजा गरियो!");
+        })
+        .catch(function () {
+          if (!state.noticesCache.length) {
+            bodyEl.innerHTML =
+              '<div class="neu-card state-box">' +
+                'इन्टरनेट जडानमा समस्या आयो। कृपया पुन: प्रयास गर्नुहोस्।' +
+                '<div style="margin-top:12px;"><button type="button" class="neu-btn" style="padding:9px 16px; color:#2563eb;" onclick="loadNotices(true)">↻ पुन: प्रयास गर्नुहोस्</button></div>' +
+              '</div>';
+          }
+        });
     }
 
-    async function firebaseWardAdminLogout() {
-      try {
-        if (window.firebaseWardSignOut) await window.firebaseWardSignOut();
-        closeModal();
-        showToast("Admin Logout भयो।");
-      } catch (error) {
-        console.error(error);
-        showToast("Logout गर्न सकिएन।");
-      }
-    }
-
-    function adminDeleteNotice(i) {
-      var arr = getLocalNotices(); arr.splice(i, 1); saveLocalNotices(arr);
-      openAdminPanel(); loadNotices(false);
-    }
+    /* Admin and notice publishing are handled by the Firebase module at the end of this document. */
 
     function renderNoticesList(notices) {
       var bodyEl = document.getElementById("notices-list-body");
-      // Only Firestore-published records are treated as official public notices.
-      notices = (notices || []).slice();
+      notices = (notices || []);
       for (var k = 0; k < notices.length; k++) { notices[k].sn = k + 1; }
       state.noticesCache = notices;
       if (!notices.length) {
@@ -11936,91 +11995,30 @@ body{top:0!important}
       });
     }
 
+
+    function printApplicationDraft() {
+      var get = function(id){ var el=document.getElementById(id); return el ? String(el.value||"").trim() : ""; };
+      var subject=get("app-subject"), body=get("app-body"), name=get("app-name"), tole=get("app-tole"), phone=get("app-phone");
+      if (!subject || !body || !name || !tole || !phone) { showToast("PDF तयार गर्न सबै आवश्यक विवरण भर्नुहोस्।"); return; }
+      var letter = "मिति: "+get("app-year")+"/"+get("app-month")+"/"+get("app-day")+
+        "\\n\\nश्री "+get("app-addressee")+" ज्यू,\\nमोलुङ गाउँपालिका, वडा नं. ६ (श्रीचौर) को कार्यालय,\\nओखलढुङ्गा, कोशी प्रदेश।"+
+        "\\n\\nविषय: "+subject+"\\n\\nमहोदय,\\n"+body+
+        "\\n\\nनिवेदक,\\nनाम: "+name+"\\nटोल / ठेगाना: "+tole+"\\nसम्पर्क नं.: "+phone;
+      var w=window.open("","_blank");
+      if(!w){ showToast("प्रिन्ट विन्डो खोल्न अनुमति दिनुहोस्।"); return; }
+      w.document.write('<!doctype html><html lang="ne"><meta charset="utf-8"><title>निवेदन — श्रीचौर वडा नं. ६</title><style>body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#111;padding:28px;line-height:1.9}h2{text-align:center;font-size:18px}pre{white-space:pre-wrap;font:15px/2 Arial,"Noto Sans Devanagari",sans-serif}footer{margin-top:35px;font-size:12px;color:#555}@media print{body{padding:10mm}}</style><h2>मोलुङ गाउँपालिका<br>वडा नं. ६ (श्रीचौर), ओखलढुङ्गा</h2><hr><pre>'+escapeHtml(letter)+'</pre><footer>यो निवेदनको प्रिन्ट प्रतिलिपि हो। अनलाइन दर्ता भएको प्रमाण होइन।</footer><script>window.onload=function(){window.print();};<\/script></html>');
+      w.document.close();
+    }
+
     function submitOnlineApplication() {
-      var year = document.getElementById("app-year").value;
-      var month = document.getElementById("app-month").value;
-      var day = document.getElementById("app-day").value;
-      var addressee = document.getElementById("app-addressee").value;
-      var subject = document.getElementById("app-subject").value.trim();
-      var body = document.getElementById("app-body").value.trim();
-      var name = document.getElementById("app-name").value.trim();
-      var tole = document.getElementById("app-tole").value.trim();
-      var phoneRaw = document.getElementById("app-phone").value.trim();
-      var phoneDigits = toEnglishDigits(phoneRaw).replace(/\D/g, "");
-
-      if (!subject) return showToast("कृपया निवेदनको विषय लेख्नुहोस्।");
-      if (!body || body.length < 10) return showToast("कृपया निवेदनको मुख्य व्यहोरा स्पष्ट लेख्नुहोस्।");
-      if (!name) return showToast("कृपया निवेदकको पूरा नाम लेख्नुहोस्।");
-      if (!tole) return showToast("कृपया आफ्नो टोल / ठेगाना लेख्नुहोस्।");
-      if (phoneDigits.length !== 10) return showToast("कृपया सही १० अङ्कको सम्पर्क फोन नं. लेख्नुहोस्।");
-
-      if (!isAppsScriptConfigured()) {
-        openModal(
-          "⚙️ सेटअप बाँकी छ",
-          '<p style="margin:0; font-size:14.5px; color:#111827;">Firebase सुरक्षित निवेदन सेवा अझै तयार हुँदैछ। हाल वास्तविक वा संवेदनशील निवेदन नपठाउनुहोस्।</p>'
-        );
-        return;
-      }
-
-      var mergedApplication =
-        "मिति: " + year + "/" + month + "/" + day + "\n\n" +
-        "श्री " + addressee + " ज्यू,\n" +
-        "मोलुङ गाउँपालिका, वडा नं. ६ (श्रीचौर) को कार्यालय,\n" +
-        "ओखलढुंगा, कोशी प्रदेश ।\n\n" +
-        "विषय: " + subject + "\n\n" +
-        "महोदय,\n" +
-        "उपरोक्त सम्बन्धमा,\n" +
-        body + "\n\n" +
-        "निवेदक,\n" +
-        "नाम: " + name + "\n" +
-        "टोल / ठेगाना: " + tole + "\n" +
-        "सम्पर्क नं.: " + phoneDigits;
-
-      var submitBtn = document.getElementById("app-submit-btn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ पठाउँदैछ... कृपया प्रतीक्षा गर्नुहोस्";
-
-      fetch(APP_CONFIG.APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "submitApplication",
-          content: mergedApplication,
-          phone: phoneDigits,
-          applicantName: name
-        })
-      })
-        .then(function (res) { return res.json(); })
-        .then(function (data) {
-          if (!data || data.status !== "success") throw new Error("SERVER_ERROR");
-          var sn = data.sn || "१";
-          var regCode = "०३-" + year + "-" + toNepaliDigits(String(sn).padStart(3, "0"));
-          state.lastSubmittedAppText = "दर्ता नं.: " + regCode + "\n\n" + mergedApplication;
-
-          document.getElementById("app-form-wrapper").style.display = "none";
-          var receiptEl = document.getElementById("app-receipt-wrapper");
-          receiptEl.style.display = "block";
-          receiptEl.innerHTML =
-            '<div style="font-size:44px; margin-bottom:6px;">✅</div>' +
-            '<h3 style="margin:0; font-size:18px; color:#15803d;">तपाईंको निवेदन सफलतापूर्वक दर्ता भयो!</h3>' +
-            '<div class="receipt-badge">अनलाइन दर्ता नं.: ' + regCode + '</div>' +
-            '<p style="margin:0 0 14px 0; font-size:14px; color:#475569;">वडा कार्यालयबाट छिट्टै तपाईंको सम्पर्क नं. <strong>' + escapeHtml(phoneDigits) + '</strong> मा सम्पर्क गरिनेछ।</p>' +
-            '<div class="letter-actions">' +
-              '<button type="button" class="neu-btn" style="color:#2563eb;" onclick="copyText(state.lastSubmittedAppText, \'रसिद र निवेदन कपी भयो!\')">📋 रसिद कपी</button>' +
-              '<button type="button" class="neu-btn neu-btn-primary" onclick="resetApplicationForm()">➕ अर्को निवेदन</button>' +
-            '</div>';
-
-          document.getElementById("online-app-form").reset();
-          document.getElementById("app-char-count").textContent = "० / ५००० अक्षर";
-          window.scrollTo(0, 0);
-        })
-        .catch(function () {
-          showToast("निवेदन पठाउन सकिएन। इन्टरनेट जाँच गरी पुन: प्रयास गर्नुहोस्।");
-        })
-        .finally(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "📨 निवेदन पठाउनुहोस्";
-        });
+      openModal(
+        "अनलाइन निवेदन सेवा तयारीमा",
+        '<div style="line-height:1.8;color:#334155;">' +
+          '<p>नागरिकको व्यक्तिगत विवरण सुरक्षित राख्न अनलाइन दर्ता सेवा अहिले अस्थायी रूपमा बन्द छ।</p>' +
+          '<p>तपाईंले फाराम भरेपछि <strong>निवेदन PDF / प्रिन्ट</strong> विकल्प प्रयोग गरेर कागजी निवेदन तयार गर्न सक्नुहुन्छ।</p>' +
+          '<p style="font-size:13px;color:#64748b;">सुरक्षित दर्ता नम्बर, आवेदन ट्र्याकिङ र कार्यालयको प्रशासनिक प्रक्रिया तयार भएपछि अनलाइन सेवा सक्रिय हुनेछ।</p>' +
+        '</div>'
+      );
     }
 
     function resetApplicationForm() {
@@ -13448,11 +13446,28 @@ body{top:0!important}
     });
   </script>
 
-  <!-- Firebase Web SDK (modular CDN). Client configuration is public; Firestore Rules enforce access. -->
+
+  <script>
+    // Safe fallback if the Firebase CDN module cannot load.
+    window.adminLogin = window.adminLogin || function () {
+      if (typeof showToast === "function") {
+        showToast("Firebase SDK लोड भएन। इन्टरनेट जडान र Firebase CDN जाँच गर्नुहोस्।");
+      } else {
+        alert("Firebase SDK लोड भएन।");
+      }
+    };
+  </script>
+
+  <!-- Firebase integration for Molung Ward 06. Browser SDK: Auth + Firestore only. -->
   <script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, addDoc, getDocs,
+      query, where, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDNCgdMjuitScsDcw-rp1-eRoDB4UTAxIs",
@@ -13464,87 +13479,316 @@ body{top:0!important}
       measurementId: "G-GWNZ92MZDR"
     };
 
-    let firebaseApp;
-    let auth;
-    let db;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    try {
-      firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
-      auth = getAuth(firebaseApp);
-      db = getFirestore(firebaseApp);
+    let currentAdmin = null;
+    let authReadyResolve;
+    const authReady = new Promise(resolve => { authReadyResolve = resolve; });
 
-      async function requireActiveAdmin(user) {
-        if (!user) throw new Error("ADMIN_ROLE_MISSING");
-        const staffSnap = await getDoc(doc(db, "staff", user.uid));
-        if (!staffSnap.exists()) throw new Error("ADMIN_ROLE_MISSING");
-        const staff = staffSnap.data();
-        if (staff.active !== true || staff.role !== "admin") throw new Error("ADMIN_ROLE_MISSING");
-        return { uid: user.uid, email: user.email || "", displayName: staff.displayName || "Admin" };
-      }
-
-      window.firebaseWardSignIn = async function (email, password) {
-        const credential = await signInWithEmailAndPassword(auth, email, password);
-        try {
-          return await requireActiveAdmin(credential.user);
-        } catch (error) {
-          await signOut(auth);
-          throw error;
-        }
-      };
-
-      window.firebaseWardSignOut = () => signOut(auth);
-
-      window.firebaseWardPublishNotice = async function (notice) {
-        const user = auth.currentUser;
-        const admin = await requireActiveAdmin(user);
-        const title = String(notice.title || "").trim();
-        const body = String(notice.body || "").trim();
-        if (!title || title.length > 150 || body.length > 5000) throw new Error("INVALID_NOTICE");
-        return await addDoc(collection(db, "notices"), {
-          title,
-          body,
-          fullText: body ? title + "\n" + body : title,
-          urgent: notice.urgent === true,
-          date: String(notice.date || ""),
-          published: true,
-          createdBy: admin.uid,
-          createdAt: serverTimestamp()
-        });
-      };
-
-      window.firebaseWardLoadPublicNotices = async function () {
-        const q = query(collection(db, "notices"), where("published", "==", true));
-        const snapshot = await getDocs(q);
-        const rows = snapshot.docs.map((item) => {
-          const data = item.data();
-          const fullText = String(data.fullText || (String(data.title || "") + (data.body ? "\n" + data.body : ""))).trim();
-          const paragraphs = fullText.split(/\r?\n/).map((part) => part.trim()).filter(Boolean);
-          return {
-            id: item.id,
-            title: String(data.title || (paragraphs[0] || "सूचना")),
-            fullText,
-            paragraphs: paragraphs.length > 1 ? paragraphs.slice(1) : [fullText],
-            date: String(data.date || ""),
-            urgent: data.urgent === true
-          };
-        });
-        rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        return rows;
-      };
-
-      onAuthStateChanged(auth, (user) => {
-        window.firebaseWardSignedIn = !!user;
-        window.firebaseWardUserEmail = user ? (user.email || "") : "";
-      });
-
-      window.firebaseWardSdkReady = true;
-      window.dispatchEvent(new CustomEvent("firebase-ward-ready"));
-      console.info("Firebase initialized for Molung Ward 06.");
-    } catch (error) {
-      window.firebaseWardSdkReady = false;
-      console.error("Firebase initialization failed:", error);
-      window.dispatchEvent(new CustomEvent("firebase-ward-error", { detail: { message: error.message } }));
+    function safeDate(value) {
+      try {
+        if (value && typeof value.toDate === "function") return value.toDate();
+        if (value instanceof Date) return value;
+        if (typeof value === "string" && value) return new Date(value);
+      } catch (_) {}
+      return null;
     }
+
+    function escapeHtmlFirebase(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    async function verifyAdmin(user) {
+      if (!user) {
+        currentAdmin = null;
+        return null;
+      }
+      const snap = await getDoc(doc(db, "staff", user.uid));
+      if (!snap.exists()) {
+        currentAdmin = null;
+        return null;
+      }
+      const profile = snap.data();
+      if (profile.active !== true || profile.role !== "admin") {
+        currentAdmin = null;
+        return null;
+      }
+      currentAdmin = {
+        uid: user.uid,
+        email: user.email || "",
+        displayName: profile.displayName || user.email || "Admin",
+        role: profile.role
+      };
+      return currentAdmin;
+    }
+
+    onAuthStateChanged(auth, async user => {
+      try {
+        await verifyAdmin(user);
+      } catch (error) {
+        console.error("Admin role check failed:", error);
+        currentAdmin = null;
+      } finally {
+        authReadyResolve();
+      }
+    });
+
+    async function requireAdmin() {
+      await authReady;
+      const user = auth.currentUser;
+      if (!user) throw new Error("कृपया Admin Login गर्नुहोस्।");
+      const verified = await verifyAdmin(user);
+      if (!verified) {
+        await signOut(auth);
+        throw new Error("यो खातालाई सक्रिय Admin अधिकार दिइएको छैन।");
+      }
+      return verified;
+    }
+
+    async function signInAdmin(email, password) {
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const verified = await verifyAdmin(credential.user);
+      if (!verified) {
+        await signOut(auth);
+        throw new Error("Login भयो, तर Firestore मा सक्रिय admin Role भेटिएन।");
+      }
+      return verified;
+    }
+
+    async function loadPublishedNotices() {
+      const q = query(collection(db, "notices"), where("published", "==", true));
+      const snapshot = await getDocs(q);
+      const rows = snapshot.docs.map(item => {
+        const data = item.data();
+        const title = String(data.title || "").trim();
+        const body = String(data.body || "").trim();
+        const fullText = String(data.fullText || (body ? title + "\n" + body : title));
+        const created = safeDate(data.createdAt);
+        return {
+          id: item.id,
+          title: title || "सूचना",
+          fullText,
+          paragraphs: Array.isArray(data.paragraphs)
+            ? data.paragraphs
+            : (body ? body.split(/\r?\n/).filter(Boolean) : [fullText]),
+          date: String(data.date || (created ? created.toISOString().slice(0, 10) : "")),
+          urgent: data.urgent === true,
+          createdAt: created ? created.getTime() : 0,
+          published: true
+        };
+      });
+      rows.sort((a, b) => b.createdAt - a.createdAt);
+      return rows;
+    }
+
+    async function createNotice(payload) {
+      const admin = await requireAdmin();
+      const title = String(payload.title || "").trim();
+      const body = String(payload.body || "").trim();
+      if (!title) throw new Error("सूचनाको शीर्षक आवश्यक छ।");
+      if (title.length > 160) throw new Error("शीर्षक १६० अक्षरभन्दा लामो हुनु हुँदैन।");
+      if (body.length > 5000) throw new Error("सूचनाको विवरण धेरै लामो भयो।");
+      const now = new Date();
+      const date = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+      const fullText = body ? title + "\n" + body : title;
+      const ref = await addDoc(collection(db, "notices"), {
+        title,
+        body,
+        fullText,
+        paragraphs: body ? body.split(/\r?\n/).filter(Boolean) : [title],
+        date,
+        urgent: payload.urgent === true,
+        published: true,
+        createdAt: serverTimestamp(),
+        createdBy: admin.uid
+      });
+      return ref.id;
+    }
+
+    async function deleteNotice(id) {
+      await requireAdmin();
+      if (!id) throw new Error("सूचनाको ID भेटिएन।");
+      await deleteDoc(doc(db, "notices", id));
+    }
+
+    async function logoutAdmin() {
+      await signOut(auth);
+      currentAdmin = null;
+    }
+
+    window.wardFirebase = {
+      app, auth, db, authReady,
+      signInAdmin, loadPublishedNotices, createNotice, deleteNotice,
+      logoutAdmin,
+      getCurrentAdmin: () => currentAdmin
+    };
+
+    // Replace the legacy prompt/password admin with Firebase Authentication.
+    window.adminLogin = function () {
+      const admin = currentAdmin;
+      if (admin) {
+        window.openAdminPanel();
+        return;
+      }
+      window.openModal(
+        "🔐 वडा Admin Login",
+        '<form id="firebase-admin-login-form" onsubmit="event.preventDefault(); firebaseAdminSignIn();" style="display:grid;gap:10px;">' +
+          '<p style="margin:0;color:#64748b;font-size:13px;">Firebase मा सिर्जना गरिएको अधिकृत Admin खाताबाट मात्र प्रवेश गर्नुहोस्।</p>' +
+          '<label style="font-weight:700;font-size:13px;">Email</label>' +
+          '<input id="firebase-admin-email" type="email" autocomplete="username" required placeholder="admin@example.com" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;">' +
+          '<label style="font-weight:700;font-size:13px;">Password</label>' +
+          '<input id="firebase-admin-password" type="password" autocomplete="current-password" required placeholder="Admin password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;">' +
+          '<button id="firebase-admin-login-btn" type="submit" class="neu-btn neu-btn-primary" style="padding:12px;">Login गर्नुहोस्</button>' +
+          '<p style="margin:0;color:#92400e;font-size:12px;">यो Admin Login हो। सार्वजनिक Registration उपलब्ध छैन।</p>' +
+        '</form>'
+      );
+    };
+
+    window.firebaseAdminSignIn = async function () {
+      const emailEl = document.getElementById("firebase-admin-email");
+      const passwordEl = document.getElementById("firebase-admin-password");
+      const button = document.getElementById("firebase-admin-login-btn");
+      if (!emailEl || !passwordEl) return;
+      const email = emailEl.value.trim();
+      const password = passwordEl.value;
+      if (!email || !password) return;
+      if (button) { button.disabled = true; button.textContent = "⏳ जाँच हुँदैछ..."; }
+      try {
+        const admin = await signInAdmin(email, password);
+        window.closeModal();
+        window.showToast("Admin Login सफल भयो।");
+        window.openAdminPanel();
+      } catch (error) {
+        console.error("Admin login failed:", error);
+        window.showToast(error && error.message ? error.message : "Login असफल भयो। Email/Password जाँच गर्नुहोस्।");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "Login गर्नुहोस्"; }
+      }
+    };
+
+    window.openAdminPanel = async function () {
+      const admin = await requireAdmin().catch(error => {
+        window.showToast(error.message || "Admin अनुमति आवश्यक छ।");
+        return null;
+      });
+      if (!admin) return;
+
+      window.__firebaseAdminNoticeCache = [];
+      window.openModal(
+        "🔐 Admin — सूचना व्यवस्थापन",
+        '<div style="display:grid;gap:10px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span style="font-size:12px;color:#64748b;">Login: ' + escapeHtmlFirebase(admin.email) + '</span>' +
+            '<button type="button" class="neu-btn" onclick="firebaseAdminLogout()" style="padding:7px 10px;">Logout</button>' +
+          '</div>' +
+          '<input id="adm-title" type="text" maxlength="160" placeholder="सूचनाको शीर्षक" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;">' +
+          '<textarea id="adm-body" rows="5" maxlength="5000" placeholder="सूचनाको विस्तृत विवरण" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;"></textarea>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:14px;"><input id="adm-urgent" type="checkbox"> जरुरी सूचना</label>' +
+          '<button type="button" class="neu-btn neu-btn-primary" onclick="adminSaveNotice()" style="padding:11px;">✅ Firebase मा सूचना प्रकाशित गर्नुहोस्</button>' +
+          '<div style="border-top:1px solid #e2e8f0;padding-top:10px;"><strong>Firebase मा प्रकाशित सूचना</strong><div id="firebase-admin-notice-list" style="margin-top:8px;font-size:13px;">लोड हुँदैछ...</div></div>' +
+        '</div>'
+      );
+
+      try {
+        const notices = await loadPublishedNotices();
+        window.__firebaseAdminNoticeCache = notices;
+        const list = document.getElementById("firebase-admin-notice-list");
+        if (!list) return;
+        if (!notices.length) {
+          list.textContent = "अहिलेसम्म प्रकाशित सूचना छैन।";
+          return;
+        }
+        list.innerHTML = notices.map((notice, index) =>
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e5e7eb;">' +
+            '<span>' + escapeHtmlFirebase(notice.title) + '</span>' +
+            '<button type="button" class="neu-btn" onclick="adminDeleteNotice(' + index + ')" style="padding:5px 9px;color:#dc2626;">हटाउनुहोस्</button>' +
+          '</div>'
+        ).join("");
+      } catch (error) {
+        const list = document.getElementById("firebase-admin-notice-list");
+        if (list) list.textContent = error.message || "सूचना लोड गर्न सकिएन।";
+      }
+    };
+
+    window.adminSaveNotice = async function () {
+      const title = document.getElementById("adm-title")?.value || "";
+      const body = document.getElementById("adm-body")?.value || "";
+      const urgent = document.getElementById("adm-urgent")?.checked || false;
+      const button = document.querySelector("#modal-content button[onclick='adminSaveNotice()']");
+      if (button) { button.disabled = true; button.textContent = "⏳ प्रकाशित हुँदैछ..."; }
+      try {
+        await createNotice({ title, body, urgent });
+        window.showToast("सूचना Firebase मा प्रकाशित भयो।");
+        window.closeModal();
+        await window.loadNotices(true);
+      } catch (error) {
+        console.error("Notice publish failed:", error);
+        window.showToast(error.message || "सूचना प्रकाशित गर्न सकिएन।");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "✅ Firebase मा सूचना प्रकाशित गर्नुहोस्"; }
+      }
+    };
+
+    window.adminDeleteNotice = async function (index) {
+      const notice = (window.__firebaseAdminNoticeCache || [])[index];
+      if (!notice || !notice.id) return window.showToast("सूचना भेटिएन।");
+      if (!window.confirm("यो सूचना हटाउने हो?")) return;
+      try {
+        await deleteNotice(notice.id);
+        window.showToast("सूचना हटाइयो।");
+        await window.openAdminPanel();
+        await window.loadNotices(true);
+      } catch (error) {
+        window.showToast(error.message || "सूचना हटाउन सकिएन।");
+      }
+    };
+
+    window.firebaseAdminLogout = async function () {
+      try {
+        await logoutAdmin();
+        window.closeModal();
+        window.showToast("Admin Logout भयो।");
+      } catch (error) {
+        window.showToast("Logout गर्न सकिएन।");
+      }
+    };
+
+    // Firestore becomes the source of truth for published public notices.
+    window.loadNotices = async function (forceRefresh) {
+      const bodyEl = document.getElementById("notices-list-body");
+      if (!bodyEl) return;
+      bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>Firebase बाट सूचनाहरू लोड हुँदैछन्...</div>';
+      try {
+        const notices = await loadPublishedNotices();
+        window.renderNoticesList(notices);
+        try { localStorage.setItem("ward03_notices_cache", JSON.stringify(notices)); } catch (_) {}
+        if (forceRefresh) window.showToast("सूचनाहरू ताजा गरियो।");
+      } catch (error) {
+        console.error("Notice load failed:", error);
+        bodyEl.innerHTML =
+          '<div class="neu-card state-box">' +
+            '<div style="font-size:30px;">⚠️</div>' +
+            '<p>सूचना लोड हुन सकेन। Firebase Config, Authorized Domain होइन—Firestore Rules र इन्टरनेट जडान जाँच गर्नुहोस्।</p>' +
+            '<button type="button" class="neu-btn" onclick="loadNotices(true)">पुनः प्रयास गर्नुहोस्</button>' +
+          '</div>';
+      }
+    };
+
+    // Keep citizen application intake disabled until a trusted server-side workflow is deployed.
+    window.submitOnlineApplication = function () {
+      window.openModal(
+        "अनलाइन निवेदन सेवा तयारीमा",
+        '<p style="line-height:1.8;">नागरिकको व्यक्तिगत विवरण सुरक्षित राख्न अनलाइन दर्ता सेवा अहिले बन्द छ। फाराम भरेपछि <strong>निवेदन PDF / प्रिन्ट</strong> विकल्प प्रयोग गर्नुहोस्। सुरक्षित आवेदन दर्ता र ट्र्याकिङ प्रणाली तयार भएपछि सेवा सक्रिय हुनेछ।</p>'
+      );
+    };
+
+    console.info("Molung Ward 06 Firebase initialized.");
   </script>
 
 </body>
