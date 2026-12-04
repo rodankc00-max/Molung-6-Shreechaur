@@ -10328,6 +10328,7 @@ body{top:0!important}
 
       // Ward WhatsApp Group Invite Link
       WHATSAPP_LINK: "#",
+      // Admin authentication is managed by Firebase; no password is stored in this public HTML.
 
       // Fallback Map Location for Button 2 (Overridden if MAP_COORDS is inside 2/intro.json)
       DEFAULT_MAP_LABEL: "श्रीचौर (मोलुङ-६), ओखलढुंगा",
@@ -11101,7 +11102,7 @@ body{top:0!important}
       if (btn.action === "feedback") return openFeedback();
       if (btn.action === "wardprofile") { renderWardProfile(); return showScreen("screen-ward-profile"); }
       if (btn.action === "publicdashboard") { renderPublicDashboard(); return showScreen("screen-public-dashboard"); }
-      if (btn.action === "adminworkspace") { return adminLogin(); }
+      if (btn.action === "adminworkspace") { renderAdminWorkspace(); return showScreen("screen-admin-workspace"); }
       if (btn.action && btn.action.indexOf("dyn_") === 0) {
         return openDynamicModule(id);
       }
@@ -11839,11 +11840,22 @@ body{top:0!important}
         });
     }
 
-    /* Admin and notice publishing are handled by the Firebase module at the end of this document. */
+    /* ---- ADMIN: Firebase Authentication manages all admin access ---- */
+    function getLocalNotices() {
+      try { var a = JSON.parse(localStorage.getItem("ward03_local_notices") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveLocalNotices(a) {
+      try { localStorage.setItem("ward03_local_notices", JSON.stringify(a)); } catch (e) {}
+    }
+    function adminLogin() { showToast("Firebase Admin Login लोड हुँदैछ। केही क्षणपछि पुनः प्रयास गर्नुहोस्।"); }
+    function openAdminPanel() { adminLogin(); }
+    function adminSaveNotice() { showToast("सूचना प्रकाशित गर्न Firebase Admin Login आवश्यक छ।"); }
+    function adminDeleteNotice() { showToast("सूचना हटाउन Firebase Admin अनुमति आवश्यक छ।"); }
 
     function renderNoticesList(notices) {
       var bodyEl = document.getElementById("notices-list-body");
-      notices = (notices || []);
+      var locals = getLocalNotices().slice().reverse();
+      notices = locals.concat(notices || []);
       for (var k = 0; k < notices.length; k++) { notices[k].sn = k + 1; }
       state.noticesCache = notices;
       if (!notices.length) {
@@ -12011,14 +12023,90 @@ body{top:0!important}
     }
 
     function submitOnlineApplication() {
-      openModal(
-        "अनलाइन निवेदन सेवा तयारीमा",
-        '<div style="line-height:1.8;color:#334155;">' +
-          '<p>नागरिकको व्यक्तिगत विवरण सुरक्षित राख्न अनलाइन दर्ता सेवा अहिले अस्थायी रूपमा बन्द छ।</p>' +
-          '<p>तपाईंले फाराम भरेपछि <strong>निवेदन PDF / प्रिन्ट</strong> विकल्प प्रयोग गरेर कागजी निवेदन तयार गर्न सक्नुहुन्छ।</p>' +
-          '<p style="font-size:13px;color:#64748b;">सुरक्षित दर्ता नम्बर, आवेदन ट्र्याकिङ र कार्यालयको प्रशासनिक प्रक्रिया तयार भएपछि अनलाइन सेवा सक्रिय हुनेछ।</p>' +
-        '</div>'
-      );
+      var year = document.getElementById("app-year").value;
+      var month = document.getElementById("app-month").value;
+      var day = document.getElementById("app-day").value;
+      var addressee = document.getElementById("app-addressee").value;
+      var subject = document.getElementById("app-subject").value.trim();
+      var body = document.getElementById("app-body").value.trim();
+      var name = document.getElementById("app-name").value.trim();
+      var tole = document.getElementById("app-tole").value.trim();
+      var phoneRaw = document.getElementById("app-phone").value.trim();
+      var phoneDigits = toEnglishDigits(phoneRaw).replace(/\D/g, "");
+
+      if (!subject) return showToast("कृपया निवेदनको विषय लेख्नुहोस्।");
+      if (!body || body.length < 10) return showToast("कृपया निवेदनको मुख्य व्यहोरा स्पष्ट लेख्नुहोस्।");
+      if (!name) return showToast("कृपया निवेदकको पूरा नाम लेख्नुहोस्।");
+      if (!tole) return showToast("कृपया आफ्नो टोल / ठेगाना लेख्नुहोस्।");
+      if (phoneDigits.length !== 10) return showToast("कृपया सही १० अङ्कको सम्पर्क फोन नं. लेख्नुहोस्।");
+
+      if (!isAppsScriptConfigured()) {
+        openModal(
+          "⚙️ सेटअप बाँकी छ",
+          '<p style="margin:0; font-size:14.5px; color:#111827;">अनलाइन निवेदन पठाउन कृपया <strong>index.html</strong> को माथि <strong>APPS_SCRIPT_URL</strong> राख्नुहोस्।</p>'
+        );
+        return;
+      }
+
+      var mergedApplication =
+        "मिति: " + year + "/" + month + "/" + day + "\n\n" +
+        "श्री " + addressee + " ज्यू,\n" +
+        "मोलुङ गाउँपालिका, वडा नं. ६ (श्रीचौर) को कार्यालय,\n" +
+        "ओखलढुंगा, कोशी प्रदेश ।\n\n" +
+        "विषय: " + subject + "\n\n" +
+        "महोदय,\n" +
+        "उपरोक्त सम्बन्धमा,\n" +
+        body + "\n\n" +
+        "निवेदक,\n" +
+        "नाम: " + name + "\n" +
+        "टोल / ठेगाना: " + tole + "\n" +
+        "सम्पर्क नं.: " + phoneDigits;
+
+      var submitBtn = document.getElementById("app-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ पठाउँदैछ... कृपया प्रतीक्षा गर्नुहोस्";
+
+      fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "submitApplication",
+          content: mergedApplication,
+          phone: phoneDigits,
+          applicantName: name
+        })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data || data.status !== "success") throw new Error("SERVER_ERROR");
+          var sn = data.sn || "१";
+          var regCode = "०३-" + year + "-" + toNepaliDigits(String(sn).padStart(3, "0"));
+          state.lastSubmittedAppText = "दर्ता नं.: " + regCode + "\n\n" + mergedApplication;
+
+          document.getElementById("app-form-wrapper").style.display = "none";
+          var receiptEl = document.getElementById("app-receipt-wrapper");
+          receiptEl.style.display = "block";
+          receiptEl.innerHTML =
+            '<div style="font-size:44px; margin-bottom:6px;">✅</div>' +
+            '<h3 style="margin:0; font-size:18px; color:#15803d;">तपाईंको निवेदन सफलतापूर्वक दर्ता भयो!</h3>' +
+            '<div class="receipt-badge">अनलाइन दर्ता नं.: ' + regCode + '</div>' +
+            '<p style="margin:0 0 14px 0; font-size:14px; color:#475569;">वडा कार्यालयबाट छिट्टै तपाईंको सम्पर्क नं. <strong>' + escapeHtml(phoneDigits) + '</strong> मा सम्पर्क गरिनेछ।</p>' +
+            '<div class="letter-actions">' +
+              '<button type="button" class="neu-btn" style="color:#2563eb;" onclick="copyText(state.lastSubmittedAppText, \'रसिद र निवेदन कपी भयो!\')">📋 रसिद कपी</button>' +
+              '<button type="button" class="neu-btn neu-btn-primary" onclick="resetApplicationForm()">➕ अर्को निवेदन</button>' +
+            '</div>';
+
+          document.getElementById("online-app-form").reset();
+          document.getElementById("app-char-count").textContent = "० / ५००० अक्षर";
+          window.scrollTo(0, 0);
+        })
+        .catch(function () {
+          showToast("निवेदन पठाउन सकिएन। इन्टरनेट जाँच गरी पुन: प्रयास गर्नुहोस्।");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "📨 निवेदन पठाउनुहोस्";
+        });
     }
 
     function resetApplicationForm() {
@@ -13446,20 +13534,15 @@ body{top:0!important}
     });
   </script>
 
-
   <script>
-    // Safe fallback if the Firebase CDN module cannot load.
-    window.adminLogin = window.adminLogin || function () {
-      if (typeof showToast === "function") {
-        showToast("Firebase SDK लोड भएन। इन्टरनेट जडान र Firebase CDN जाँच गर्नुहोस्।");
-      } else {
-        alert("Firebase SDK लोड भएन।");
-      }
+    // Fail closed if Firebase module loading fails. Do not fall back to a public client-side password.
+    window.adminLogin = function () {
+      if (typeof showToast === "function") showToast("Firebase SDK उपलब्ध छैन। इन्टरनेट र Firebase Config जाँच गर्नुहोस्।");
+      else alert("Firebase SDK उपलब्ध छैन।");
     };
   </script>
 
-  <!-- Firebase integration for Molung Ward 06. Browser SDK: Auth + Firestore only. -->
-  <script type="module">
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
@@ -13470,7 +13553,7 @@ body{top:0!important}
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDNCgdMjuitScsDcw-rp1-eRoDB4UTAxIs",
+      apiKey: "AIzaSyDNcgdMjuitScsDcw-rp1-eRoDB4UTAxIs",
       authDomain: "molung-ward-06.firebaseapp.com",
       projectId: "molung-ward-06",
       storageBucket: "molung-ward-06.firebasestorage.app",
@@ -13666,7 +13749,15 @@ body{top:0!important}
         window.openAdminPanel();
       } catch (error) {
         console.error("Admin login failed:", error);
-        window.showToast(error && error.message ? error.message : "Login असफल भयो। Email/Password जाँच गर्नुहोस्।");
+        const code = error && error.code ? error.code : "";
+        const friendly = {
+          "auth/api-key-not-valid": "Firebase API Key अमान्य छ। Web Config जाँच गर्नुहोस्।",
+          "auth/unauthorized-domain": "GitHub Pages Domain Firebase Authorized domains मा थप्नुहोस्।",
+          "auth/operation-not-allowed": "Email/Password Provider Enable गर्नुहोस्।",
+          "auth/invalid-credential": "Email वा Password गलत छ।",
+          "permission-denied": "Firestore अनुमति अस्वीकार भयो। staff UID र Rules जाँच गर्नुहोस्।"
+        };
+        window.showToast(friendly[code] || (error && error.message) || "Login असफल भयो।");
       } finally {
         if (button) { button.disabled = false; button.textContent = "Login गर्नुहोस्"; }
       }
@@ -13790,6 +13881,5 @@ body{top:0!important}
 
     console.info("Molung Ward 06 Firebase initialized.");
   </script>
-
 </body>
 </html>
