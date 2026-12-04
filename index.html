@@ -10243,15 +10243,19 @@ body{top:0!important}
     </section>
 
     <section id="screen-admin-workspace" class="screen">
-      <div class="neu-card sub-topbar"><button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button><div class="sub-title">प्रशासनिक कार्यक्षेत्र</div></div>
-      <div class="upgrade-panel"><h2 style="margin:0 0 6px">Admin Panel — संरचनात्मक नमुना</h2><p style="margin:0;color:var(--text-muted)">कर्मचारीका लागि प्रस्तावित व्यवस्थापन स्क्रिन।</p><div class="upgrade-note">सुरक्षा सूचना: यो HTML प्रोटोटाइपमा वास्तविक प्रमाणीकरण वा साझा डाटाबेस छैन। यहाँको स्थानीय डाटा यही ब्राउजरमा मात्र रहन्छ। वास्तविक सरकारी प्रयोगअघि सर्भर-साइड लगइन, भूमिका-आधारित अनुमति, अडिट लग र ब्याकअप अनिवार्य रूपमा जडान गर्नुपर्छ।</div></div>
-      <div class="upgrade-grid">
-        <div class="upgrade-stat"><strong id="admin-app-count">०</strong><span>यस ब्राउजरमा सुरक्षित ड्राफ्ट</span></div>
-        <div class="upgrade-stat"><strong id="admin-notice-count">०</strong><span>स्थानीय सूचना</span></div>
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="showScreen('screen-home')">← गृहपृष्ठ</button>
+        <div class="sub-title">प्रशासनिक कार्यक्षेत्र</div>
       </div>
-      <div class="upgrade-panel"><h3>सूचना ड्राफ्ट थप्नुहोस्</h3><form class="upgrade-form" onsubmit="saveLocalWardNotice(event)"><input id="local-notice-title" required maxlength="120" placeholder="सूचनाको शीर्षक"/><textarea id="local-notice-body" required rows="4" maxlength="2000" placeholder="सूचनाको विवरण"></textarea><button class="neu-btn neu-btn-primary" type="submit">यस ब्राउजरमा ड्राफ्ट सुरक्षित गर्नुहोस्</button></form><div id="local-notice-list" style="margin-top:12px"></div></div>
-      <div class="upgrade-panel"><h3>प्रणालीमा आवश्यक प्रशासनिक मोड्युल</h3><ul class="upgrade-list"><li>आवेदन दर्ता, वर्गीकरण र कर्मचारीलाई जिम्मेवारी दिने</li><li>स्वीकृति/फिर्ता/थप कागजात माग्ने अवस्था</li><li>डिजिटल बडापत्र र सेवा शुल्क अद्यावधिक</li><li>योजना, बजेट र प्रगति विवरण प्रकाशित गर्ने</li><li>प्रयोगकर्ता भूमिका, अडिट लग र ब्याकअप</li></ul></div>
-      <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button></div>
+      <div id="firebase-admin-workspace-content">
+        <div class="upgrade-panel" style="text-align:center;padding:28px 18px;">
+          <div style="font-size:38px;">🔐</div>
+          <h2 style="margin:8px 0;">Admin Login आवश्यक छ</h2>
+          <p style="color:var(--text-muted);">यो भाग Firebase मा सक्रिय Admin भूमिका प्रमाणित भएपछि मात्र खुल्छ।</p>
+          <button type="button" class="neu-btn neu-btn-primary" onclick="adminLogin()">Admin Login गर्नुहोस्</button>
+        </div>
+      </div>
+      <div class="bottom-back-wrap"><button type="button" class="neu-btn bottom-back-btn" onclick="showScreen('screen-home')">← गृहपृष्ठमा फर्कनुहोस्</button></div>
     </section>
 
     <section id="screen-dynamic" class="screen">
@@ -11017,31 +11021,16 @@ body{top:0!important}
       document.getElementById("pub-project-list").innerHTML = projects.length ? projects.map(function(p){return '<div style="padding:10px 0;border-bottom:1px solid #e5e7eb"><strong>'+escapeHtml(p.title||"आयोजना")+'</strong><div style="font-size:12px;color:#64748b">स्थिति: '+escapeHtml(p.status||"अद्यावधिक हुन बाँकी")+'</div></div>'}).join("") : "आधिकारिक आयोजना विवरण प्रकाशित भएपछि यहाँ देखिनेछ।";
     }
     function renderAdminWorkspace() {
-      var apps = readWardLocal("applicationDrafts", []);
-      var notices = readWardLocal("notices", []);
-      document.getElementById("admin-app-count").textContent = toNepaliDigits(apps.length);
-      document.getElementById("admin-notice-count").textContent = toNepaliDigits(notices.length);
-      document.getElementById("local-notice-list").innerHTML = notices.length ? notices.map(function(n,i){return '<div style="padding:9px;border-bottom:1px solid #e5e7eb"><strong>'+escapeHtml(n.title)+'</strong><p style="margin:4px 0;font-size:13px">'+escapeHtml(n.body)+'</p><button type="button" class="neu-btn" onclick="deleteLocalWardNotice('+i+')">ड्राफ्ट हटाउनुहोस्</button></div>'}).join("") : '<p style="color:#64748b;font-size:13px">अहिलेसम्म स्थानीय ड्राफ्ट छैन।</p>';
+      // Fail closed: the protected admin workspace is populated only by Firebase after role verification.
+      if (window.adminLogin) window.adminLogin();
+      else showToast("Admin Login आवश्यक छ।");
     }
     function saveLocalWardNotice(e) {
-      e.preventDefault();
-      var title = document.getElementById("local-notice-title").value.trim();
-      var body = document.getElementById("local-notice-body").value.trim();
-      if (!title || !body) return;
-      var notices = readWardLocal("notices", []);
-      notices.unshift({title:title,body:body,createdAt:new Date().toISOString()});
-      if (writeWardLocal("notices", notices)) {
-        document.getElementById("local-notice-title").value = "";
-        document.getElementById("local-notice-body").value = "";
-        renderAdminWorkspace();
-        showToast("यो ब्राउजरमा ड्राफ्ट सुरक्षित भयो");
-      }
+      if (e && e.preventDefault) e.preventDefault();
+      showToast("स्थानीय ड्राफ्ट बन्द गरिएको छ। Firebase Admin Login बाट सूचना प्रकाशित गर्नुहोस्।");
     }
-    function deleteLocalWardNotice(i) {
-      var notices = readWardLocal("notices", []);
-      notices.splice(i,1);
-      writeWardLocal("notices", notices);
-      renderAdminWorkspace();
+    function deleteLocalWardNotice() {
+      showToast("स्थानीय ड्राफ्ट बन्द गरिएको छ। Firebase Admin Login आवश्यक छ।");
     }
 
     function renderHomeGrid(filterQuery) {
@@ -11102,7 +11091,7 @@ body{top:0!important}
       if (btn.action === "feedback") return openFeedback();
       if (btn.action === "wardprofile") { renderWardProfile(); return showScreen("screen-ward-profile"); }
       if (btn.action === "publicdashboard") { renderPublicDashboard(); return showScreen("screen-public-dashboard"); }
-      if (btn.action === "adminworkspace") { renderAdminWorkspace(); return showScreen("screen-admin-workspace"); }
+      if (btn.action === "adminworkspace") return adminLogin();
       if (btn.action && btn.action.indexOf("dyn_") === 0) {
         return openDynamicModule(id);
       }
@@ -11854,8 +11843,8 @@ body{top:0!important}
 
     function renderNoticesList(notices) {
       var bodyEl = document.getElementById("notices-list-body");
-      var locals = getLocalNotices().slice().reverse();
-      notices = locals.concat(notices || []);
+      // Public notice board now uses Firestore as the only source of published notices.
+      notices = Array.isArray(notices) ? notices : [];
       for (var k = 0; k < notices.length; k++) { notices[k].sn = k + 1; }
       state.noticesCache = notices;
       if (!notices.length) {
@@ -13545,7 +13534,8 @@ body{top:0!important}
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+      setPersistence, browserSessionPersistence
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       getFirestore, doc, getDoc, collection, addDoc, getDocs,
@@ -13633,6 +13623,8 @@ body{top:0!important}
     }
 
     async function signInAdmin(email, password) {
+      // Admin sessions are scoped to this browser tab; closing the tab clears the login.
+      await setPersistence(auth, browserSessionPersistence);
       const credential = await signInWithEmailAndPassword(auth, email, password);
       const verified = await verifyAdmin(credential.user);
       if (!verified) {
@@ -13713,10 +13705,11 @@ body{top:0!important}
     };
 
     // Replace the legacy prompt/password admin with Firebase Authentication.
-    window.adminLogin = function () {
+    window.adminLogin = async function () {
+      await authReady;
       const admin = currentAdmin;
       if (admin) {
-        window.openAdminPanel();
+        await window.openAdminPanel();
         return;
       }
       window.openModal(
@@ -13763,6 +13756,31 @@ body{top:0!important}
       }
     };
 
+    async function renderAdminNoticeList() {
+      const list = document.getElementById("firebase-admin-notice-list");
+      if (!list) return;
+      list.textContent = "Firebase बाट सूचना लोड हुँदैछ...";
+      try {
+        const notices = await loadPublishedNotices();
+        window.__firebaseAdminNoticeCache = notices;
+        if (!notices.length) {
+          list.textContent = "अहिलेसम्म Firebase मा प्रकाशित सूचना छैन।";
+          return;
+        }
+        list.innerHTML = notices.map((notice, index) =>
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e5e7eb;">' +
+            '<div style="min-width:0;flex:1;"><strong>' + escapeHtmlFirebase(notice.title) + '</strong>' +
+            '<div style="font-size:12px;color:#64748b;margin-top:3px;">' + escapeHtmlFirebase(notice.date || "") + (notice.urgent ? " · जरुरी सूचना" : "") + '</div>' +
+            '<p style="white-space:pre-wrap;font-size:13px;margin:6px 0 0;">' + escapeHtmlFirebase(notice.fullText || "") + '</p></div>' +
+            '<button type="button" class="neu-btn" onclick="adminDeleteNotice(' + index + ')" style="padding:6px 9px;color:#dc2626;flex-shrink:0;">हटाउनुहोस्</button>' +
+          '</div>'
+        ).join("");
+      } catch (error) {
+        console.error("Admin notices load failed:", error);
+        list.textContent = error.message || "सूचना लोड गर्न सकिएन। Firestore Rules जाँच गर्नुहोस्।";
+      }
+    }
+
     window.openAdminPanel = async function () {
       const admin = await requireAdmin().catch(error => {
         window.showToast(error.message || "Admin अनुमति आवश्यक छ।");
@@ -13770,59 +13788,80 @@ body{top:0!important}
       });
       if (!admin) return;
 
-      window.__firebaseAdminNoticeCache = [];
-      window.openModal(
-        "🔐 Admin — सूचना व्यवस्थापन",
-        '<div style="display:grid;gap:10px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-            '<span style="font-size:12px;color:#64748b;">Login: ' + escapeHtmlFirebase(admin.email) + '</span>' +
-            '<button type="button" class="neu-btn" onclick="firebaseAdminLogout()" style="padding:7px 10px;">Logout</button>' +
+      window.closeModal();
+      window.showScreen("screen-admin-workspace");
+      const host = document.getElementById("firebase-admin-workspace-content");
+      if (!host) return;
+      host.innerHTML =
+        '<div class="upgrade-panel">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+            '<div><h2 style="margin:0 0 5px;">🔐 सुरक्षित Admin Dashboard</h2>' +
+            '<p style="margin:0;color:var(--text-muted);font-size:13px;">प्रमाणित Admin: ' + escapeHtmlFirebase(admin.email) + '</p></div>' +
+            '<button type="button" class="neu-btn" onclick="firebaseAdminLogout()">Logout</button>' +
           '</div>' +
-          '<input id="adm-title" type="text" maxlength="160" placeholder="सूचनाको शीर्षक" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;">' +
-          '<textarea id="adm-body" rows="5" maxlength="5000" placeholder="सूचनाको विस्तृत विवरण" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;"></textarea>' +
-          '<label style="display:flex;align-items:center;gap:8px;font-size:14px;"><input id="adm-urgent" type="checkbox"> जरुरी सूचना</label>' +
-          '<button type="button" class="neu-btn neu-btn-primary" onclick="adminSaveNotice()" style="padding:11px;">✅ Firebase मा सूचना प्रकाशित गर्नुहोस्</button>' +
-          '<div style="border-top:1px solid #e2e8f0;padding-top:10px;"><strong>Firebase मा प्रकाशित सूचना</strong><div id="firebase-admin-notice-list" style="margin-top:8px;font-size:13px;">लोड हुँदैछ...</div></div>' +
-        '</div>'
-      );
+          '<div class="upgrade-note" style="margin-top:12px;">यो Dashboard Firebase Authentication र Firestore को Admin भूमिका जाँचपछि मात्र खुल्छ। प्रकाशित सूचना Firebase Cloud मा सुरक्षित हुन्छन्, स्थानीय ब्राउजरमा मात्र होइन।</div>' +
+        '</div>' +
+        '<div class="upgrade-grid">' +
+          '<div class="upgrade-stat"><strong>Admin</strong><span>प्रमाणित भूमिका</span></div>' +
+          '<div class="upgrade-stat"><strong>Firebase</strong><span>अनलाइन सूचना भण्डारण</span></div>' +
+        '</div>' +
+        '<div class="upgrade-panel"><h3 style="margin-top:0;">📢 नयाँ सूचना प्रकाशित गर्नुहोस्</h3>' +
+          '<form class="upgrade-form" onsubmit="firebaseAdminPublishFromScreen(event)">' +
+            '<input id="firebase-screen-notice-title" required maxlength="160" placeholder="सूचनाको शीर्षक" />' +
+            '<textarea id="firebase-screen-notice-body" rows="5" maxlength="5000" placeholder="सूचनाको विस्तृत विवरण"></textarea>' +
+            '<label style="display:flex;align-items:center;gap:8px;font-size:14px;"><input id="firebase-screen-notice-urgent" type="checkbox" style="width:auto;"> जरुरी सूचना</label>' +
+            '<button id="firebase-screen-notice-submit" class="neu-btn neu-btn-primary" type="submit">☁️ Firebase मा प्रकाशित गर्नुहोस्</button>' +
+          '</form>' +
+        '</div>' +
+        '<div class="upgrade-panel"><h3 style="margin-top:0;">☁️ Firebase मा प्रकाशित सूचना</h3>' +
+          '<div id="firebase-admin-notice-list" style="font-size:13px;">लोड हुँदैछ...</div>' +
+          '<button type="button" class="neu-btn" style="margin-top:10px;" onclick="refreshAdminNoticeList()">↻ सूचना ताजा गर्नुहोस्</button>' +
+        '</div>' +
+        '<div class="upgrade-panel"><h3 style="margin-top:0;">अन्य व्यवस्थापन मोड्युल</h3>' +
+          '<ul class="upgrade-list"><li>नागरिक निवेदन व्यवस्थापन — सुरक्षित आवेदन Backend तयार भएपछि</li><li>कर्मचारी व्यवस्थापन — Admin द्वारा खाता/भूमिका थप्ने व्यवस्था अर्को चरणमा</li><li>विकास योजना तथा बजेट — प्रमाणित तथ्याङ्क जोडेर प्रकाशन</li><li>E-Learning र Child Learning — छुट्टाछुट्टै सामग्री व्यवस्थापन अर्को चरणमा</li></ul>' +
+        '</div>';
+      await renderAdminNoticeList();
+    };
 
+    window.refreshAdminNoticeList = renderAdminNoticeList;
+
+    window.firebaseAdminPublishFromScreen = async function (event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const titleEl = document.getElementById("firebase-screen-notice-title");
+      const bodyEl = document.getElementById("firebase-screen-notice-body");
+      const urgentEl = document.getElementById("firebase-screen-notice-urgent");
+      const button = document.getElementById("firebase-screen-notice-submit");
+      if (!titleEl || !bodyEl) return;
+      if (button) { button.disabled = true; button.textContent = "⏳ प्रकाशित हुँदैछ..."; }
       try {
-        const notices = await loadPublishedNotices();
-        window.__firebaseAdminNoticeCache = notices;
-        const list = document.getElementById("firebase-admin-notice-list");
-        if (!list) return;
-        if (!notices.length) {
-          list.textContent = "अहिलेसम्म प्रकाशित सूचना छैन।";
-          return;
-        }
-        list.innerHTML = notices.map((notice, index) =>
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e5e7eb;">' +
-            '<span>' + escapeHtmlFirebase(notice.title) + '</span>' +
-            '<button type="button" class="neu-btn" onclick="adminDeleteNotice(' + index + ')" style="padding:5px 9px;color:#dc2626;">हटाउनुहोस्</button>' +
-          '</div>'
-        ).join("");
+        await createNotice({ title: titleEl.value, body: bodyEl.value, urgent: !!(urgentEl && urgentEl.checked) });
+        titleEl.value = "";
+        bodyEl.value = "";
+        if (urgentEl) urgentEl.checked = false;
+        window.showToast("सूचना Firebase मा प्रकाशित भयो।");
+        await renderAdminNoticeList();
+        await window.loadNotices(true);
       } catch (error) {
-        const list = document.getElementById("firebase-admin-notice-list");
-        if (list) list.textContent = error.message || "सूचना लोड गर्न सकिएन।";
+        console.error("Admin notice publish failed:", error);
+        window.showToast(error.message || "सूचना प्रकाशित गर्न सकिएन।");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "☁️ Firebase मा प्रकाशित गर्नुहोस्"; }
       }
     };
 
     window.adminSaveNotice = async function () {
-      const title = document.getElementById("adm-title")?.value || "";
-      const body = document.getElementById("adm-body")?.value || "";
-      const urgent = document.getElementById("adm-urgent")?.checked || false;
-      const button = document.querySelector("#modal-content button[onclick='adminSaveNotice()']");
-      if (button) { button.disabled = true; button.textContent = "⏳ प्रकाशित हुँदैछ..."; }
+      const titleEl = document.getElementById("firebase-screen-notice-title") || document.getElementById("adm-title");
+      const bodyEl = document.getElementById("firebase-screen-notice-body") || document.getElementById("adm-body");
+      const urgentEl = document.getElementById("firebase-screen-notice-urgent") || document.getElementById("adm-urgent");
+      if (!titleEl || !bodyEl) return window.showToast("सूचना फाराम भेटिएन। Admin Dashboard खोल्नुहोस्।");
       try {
-        await createNotice({ title, body, urgent });
+        await createNotice({ title: titleEl.value, body: bodyEl.value, urgent: !!(urgentEl && urgentEl.checked) });
+        titleEl.value = ""; bodyEl.value = ""; if (urgentEl) urgentEl.checked = false;
         window.showToast("सूचना Firebase मा प्रकाशित भयो।");
-        window.closeModal();
+        await renderAdminNoticeList();
         await window.loadNotices(true);
       } catch (error) {
-        console.error("Notice publish failed:", error);
         window.showToast(error.message || "सूचना प्रकाशित गर्न सकिएन।");
-      } finally {
-        if (button) { button.disabled = false; button.textContent = "✅ Firebase मा सूचना प्रकाशित गर्नुहोस्"; }
       }
     };
 
@@ -13832,8 +13871,8 @@ body{top:0!important}
       if (!window.confirm("यो सूचना हटाउने हो?")) return;
       try {
         await deleteNotice(notice.id);
-        window.showToast("सूचना हटाइयो।");
-        await window.openAdminPanel();
+        window.showToast("सूचना Firebase बाट हटाइयो।");
+        await renderAdminNoticeList();
         await window.loadNotices(true);
       } catch (error) {
         window.showToast(error.message || "सूचना हटाउन सकिएन।");
@@ -13844,6 +13883,9 @@ body{top:0!important}
       try {
         await logoutAdmin();
         window.closeModal();
+        window.showScreen("screen-home");
+        const host = document.getElementById("firebase-admin-workspace-content");
+        if (host) host.innerHTML = '<div class="upgrade-panel" style="text-align:center;padding:28px 18px;"><div style="font-size:38px;">🔐</div><h2 style="margin:8px 0;">Admin Login आवश्यक छ</h2><p style="color:var(--text-muted);">यो भाग Firebase मा सक्रिय Admin भूमिका प्रमाणित भएपछि मात्र खुल्छ।</p><button type="button" class="neu-btn neu-btn-primary" onclick="adminLogin()">Admin Login गर्नुहोस्</button></div>';
         window.showToast("Admin Logout भयो।");
       } catch (error) {
         window.showToast("Logout गर्न सकिएन।");
