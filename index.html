@@ -2821,45 +2821,6 @@
     .gov-directory-list ul { margin:10px 0 8px; padding-left:22px; line-height:1.8; color:#334155; }
     .gov-directory-list a { color:#1d4ed8; font-weight:700; display:inline-block; margin:5px 4px 0 0; }
 
-    /* ई-लर्निङ प्लेटफर्म: स्रोत / पाठ्यक्रम / अभ्यास ट्याबहरू */
-    .elearn-tabs { display:flex; gap:8px; margin-bottom:13px; }
-    .elearn-tab { flex:1; font-family:inherit; font-size:14px; font-weight:800; color:var(--text-main);
-      padding:11px 6px; border-radius:14px; cursor:pointer; text-align:center;
-      border:2px solid var(--border-strong); background:var(--white-duo-bg); box-shadow:var(--flat-shadow-sm); }
-    .elearn-tab.elearn-active { background:var(--accent-blue); border-color:var(--accent-blue); color:#fff; }
-    .elearn-course-card { background:#fff; border:1.5px solid var(--border-soft); border-radius:16px;
-      padding:13px 14px; margin-bottom:11px; box-shadow:var(--flat-shadow-sm); }
-    .elearn-course-head { display:flex; align-items:center; gap:10px; cursor:pointer; }
-    .elearn-course-icon { font-size:26px; flex-shrink:0; }
-    .elearn-course-title { font-weight:800; font-size:15px; color:#1e3a8a; }
-    .elearn-course-meta { font-size:12.5px; color:#64748b; margin-top:2px; }
-    .elearn-progress-wrap { background:#eef2f7; border-radius:999px; height:8px; margin-top:8px; overflow:hidden; }
-    .elearn-progress-bar { background:#059669; height:100%; border-radius:999px; transition:width .25s ease; }
-    .elearn-lessons { margin-top:11px; padding-top:11px; border-top:1.5px dashed var(--border-soft); display:none; }
-    .elearn-lessons.elearn-open { display:block; }
-    .elearn-lesson-row { display:flex; align-items:center; gap:10px; padding:8px 2px; cursor:pointer; }
-    .elearn-lesson-check { width:22px; height:22px; border-radius:7px; border:2px solid #94a3b8; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; }
-    .elearn-lesson-check.elearn-done { background:#059669; border-color:#059669; }
-    .elearn-lesson-text { font-size:13.5px; color:#334155; }
-    .elearn-lesson-done-text { text-decoration:line-through; color:#94a3b8; }
-    .elearn-subject-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .elearn-subject-tile { background:#fff; border:1.5px solid var(--border-soft); border-radius:16px;
-      padding:14px 10px; text-align:center; font-weight:800; font-size:14px; color:var(--text-main);
-      box-shadow:var(--flat-shadow-sm); cursor:pointer; }
-    .elearn-subject-tile .es-icon { font-size:28px; display:block; margin-bottom:6px; }
-    .elearn-subject-tile .es-best { font-size:11.5px; font-weight:700; color:#059669; margin-top:4px; }
-    .elearn-quiz-progress { font-size:12.5px; font-weight:700; color:#64748b; margin-bottom:8px; }
-    .elearn-quiz-q { font-size:16px; font-weight:800; color:var(--text-main); margin-bottom:13px; line-height:1.5; }
-    .elearn-quiz-opt { display:block; width:100%; text-align:left; padding:12px 14px; margin-bottom:9px;
-      border-radius:14px; font-size:14.5px; font-weight:700; }
-    .elearn-quiz-opt.elearn-correct { background:linear-gradient(#059669,#059669),var(--edge-rainbow); color:#fff; }
-    .elearn-quiz-opt.elearn-wrong { background:linear-gradient(#dc2626,#dc2626),var(--edge-rainbow); color:#fff; }
-    .elearn-quiz-explain { background:#eff6ff; color:#1e40af; padding:10px 12px; border-radius:12px;
-      font-size:13px; font-weight:600; margin:4px 0 13px; line-height:1.5; }
-    .elearn-result-score { font-size:34px; font-weight:900; color:#2563eb; text-align:center; margin:6px 0 2px; }
-    .elearn-result-label { text-align:center; font-size:13.5px; color:#64748b; margin-bottom:16px; }
-
   </style>
 <style>
 /* Shreechaur: ten clear top-level sections and mobile-first child learning */
@@ -2985,6 +2946,45 @@
  .ward-place-grid{grid-template-columns:1fr}
  .ward-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ward-fact-grid b{font-size:12px}
+}
+</style>
+<style>
+/* ---- Shreechaur archive redesign (sha-*) ---- */
+.sha-card{transition:transform .18s ease,box-shadow .18s ease;position:relative;display:flex;flex-direction:column}
+.sha-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,23,18,.10)}
+.sha-card:focus-within{outline:2px solid var(--accent-blue);outline-offset:2px}
+.sha-card h3{margin:2px 0 4px;font-size:15px;font-weight:700;line-height:1.45}
+.sha-cat-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.sha-cat-profile{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+.sha-cat-education{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.sha-cat-health{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.sha-cat-agriculture{background:#f7f3e8;color:#6b4c0b;border-color:#e6d9a8}
+.sha-cat-budget{background:#fff7ed;color:#9a3412;border-color:#fdba74}
+.sha-cat-roads{background:#f1f5f9;color:#334155;border-color:#cbd5e1}
+.sha-cat-water{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.sha-cat-tourism{background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe}
+.sha-cat-projects{background:#f8fafc;color:#475569;border-color:#e2e8f0}
+.sha-cat-services{background:#fdf4ff;color:#86198f;border-color:#f0abfc}
+.sha-year-badge{font-size:11px;font-weight:700;color:var(--text-secondary,#57534e);background:var(--bg-subtle,#f7f1e8);border:1px solid var(--border-soft,#e7dccd);padding:3px 9px;border-radius:999px}
+.sha-verified{font-size:11px;font-weight:700;color:#065f46;background:#d1fae5;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sha-unverified{font-size:11px;font-weight:600;color:#92400e;background:#fef3c7;border:1px solid #fde68a;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sha-details{margin-top:10px;background:#fffcf7;border:1px solid var(--border-soft,#e7dccd);border-radius:var(--radius-sm,10px);padding:8px 12px}
+.sha-details summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--text-main,#1f1712);list-style:none;display:flex;align-items:center;gap:6px}
+.sha-details summary::-webkit-details-marker{display:none}
+.sha-details summary:hover{color:var(--accent-blue)}
+.sha-details[open] summary{margin-bottom:6px}
+.sha-details ul{margin:4px 0 0;padding-left:18px}
+.sha-details li{font-size:12px;line-height:1.7;color:var(--text-main,#1f1712)}
+.sha-cat-quick{font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--border-soft,#e7dccd);background:var(--bg-surface,#fffdf9);color:var(--text-main,#1f1712);cursor:pointer;transition:all .15s ease;white-space:nowrap}
+.sha-cat-quick:hover{border-color:var(--accent-blue);color:var(--accent-blue);transform:translateY(-1px)}
+.sha-cat-quick:focus-visible{outline:2px solid var(--accent-blue);outline-offset:2px}
+.sha-cat-active{background:var(--accent-blue);border-color:var(--accent-blue);color:#fff!important}
+.sha-cat-active:hover{transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){
+  .sha-card{transition:none}
+  .sha-card:hover{transform:none}
+  .sha-cat-quick{transition:none}
+  .sha-cat-quick:hover{transform:none}
 }
 </style>
 </head>
@@ -9572,6 +9572,8 @@ body{top:0!important}
 </div>
 </div>
 </button>
+<!-- Buttons 2 to 25: Alternating 2x2 Colorful Grid & Centered Bright Buttons -->
+<div class="home-grid" id="home-grid"></div>
 <!-- Molung Municipality Archive menu -->
 <button class="neu-btn neu-btn-primary" id="molung-archive-menu-btn" onclick="openGovDirectory()" style="width:100%;margin:10px 0 12px;padding:13px 15px;display:flex;align-items:center;gap:12px;text-align:left;" type="button">
 <span style="font-size:25px;">🗂️</span>
@@ -9580,7 +9582,6 @@ body{top:0!important}
 <small style="font-size:11px;opacity:.88;">पुरानो परिचय, तथ्याङ्क चित्र, वडा विवरण, बजेट, विकास, ऐन, सूचना र PDF अभिलेख</small>
 </span>
 </button>
-
 <!-- Shreechaur Ward 6 dedicated archive -->
 <button class="neu-btn neu-btn-primary" id="shreechaur-archive-menu-btn" onclick="openShreechaurArchive()" style="width:100%;margin:10px 0 12px;padding:13px 15px;display:flex;align-items:center;gap:12px;text-align:left;" type="button">
   <span style="font-size:25px;">📚</span>
@@ -9589,9 +9590,6 @@ body{top:0!important}
     <small style="font-size:11px;opacity:.88;">वडा नं. ६ का वर्षगत तथ्याङ्क, शिक्षा, स्वास्थ्य, कृषि, बजेट र विकास अभिलेख</small>
   </span>
 </button>
-
-<!-- Buttons 2 to 25: Alternating 2x2 Colorful Grid & Centered Bright Buttons -->
-<div class="home-grid" id="home-grid"></div>
 <!-- Bottom Full-Width WhatsApp Group Button -->
 <a class="neu-btn neu-btn-whatsapp whatsapp-cta" href="#" id="whatsapp-btn" rel="noopener noreferrer" target="_blank">
 <span>💬</span>
@@ -10021,14 +10019,12 @@ body{top:0!important}
 <section class="screen" id="screen-elearning">
 <div class="neu-card sub-topbar">
 <button class="neu-btn back-chip" onclick="goBack()" type="button">← फर्कनुहोस्</button>
-<div class="sub-title">ई-लर्निङ प्लेटफर्म</div>
+<div class="sub-title">ई-लर्निङ</div>
 </div>
-<div class="elearn-tabs" id="elearn-tabs">
-<button class="elearn-tab" onclick="elearnShowTab('resources')" type="button">📚 स्रोतहरू</button>
-<button class="elearn-tab" onclick="elearnShowTab('courses')" type="button">🎓 पाठ्यक्रम</button>
-<button class="elearn-tab" onclick="elearnShowTab('practice')" type="button">✍️ अभ्यास</button>
-</div>
-<div id="elearn-content"></div>
+<div class="neu-card form-hint" style="margin-bottom: 14px;">
+        💻 निःशुल्क ई-पुस्तक, ई-पाठ र शैक्षिक वेबसाइट। कुनै लिङ्कमा क्लिक गर्दा नयाँ ट्याबमा खुल्छ।
+      </div>
+<div class="loksewa-list" id="elearning-list"></div>
 <div class="bottom-back-wrap">
 <button class="neu-btn bottom-back-btn" onclick="goBack()" type="button">← गृहपृष्ठमा फर्कनुहोस्</button>
 </div>
@@ -10896,119 +10892,9 @@ body{top:0!important}
 <script>
       var E_LEARNING_LINKS = [{"name": "ई-पुस्तकालय (E-Pustakalaya)", "simple": "किताब, भिडियो र कथा पढ्नुहोस्", "icon": "📚", "level": "सबै उमेर", "url": "https://pustakalaya.org/"}, {"name": "ई-पाठ (E-Paath)", "simple": "खेल्दै सिक्ने अन्तरक्रियात्मक पाठ", "icon": "🧩", "level": "कक्षा १–८", "url": "https://pustakalaya.org/epaath/"}, {"name": "बाल पाठमाला (BalPaathmala)", "simple": "बालबालिकाका चित्रसहितका पाठ र कथा", "icon": "🧸", "level": "बालबालिका", "url": "https://pustakalaya.org/balpaathmala/"}, {"name": "साङ्केतिक ई-पाठ", "simple": "नेपाली साङ्केतिक भाषामा सिकाइ", "icon": "🤟", "level": "सबै कक्षा", "url": "https://pustakalaya.org/en/educational-softwares/"}, {"name": "सिकाइ चौतारी", "simple": "सरकारी निःशुल्क पाठ", "icon": "🏛️", "level": "सबै कक्षा", "url": "https://learning.cehrd.gov.np/"}, {"name": "पाठ्यपुस्तक (PDF)", "simple": "स्कूलका किताब डाउनलोड गर्नुहोस्", "icon": "📖", "level": "कक्षा १–१२", "url": "https://moecdc.gov.np/en/text-books"}, {"name": "Hupen", "simple": "गणित र विज्ञानका निःशुल्क पाठ", "icon": "🧪", "level": "कक्षा १० मुख्य", "url": "https://hupen.com.np/"}, {"name": "NepalEDU", "simple": "भिडियो हेरेर पढ्नुहोस्", "icon": "🎬", "level": "कक्षा अनुसार", "url": "https://nepaledu.org/"}];
 
-      /* ===================== ई-लर्निङ प्लेटफर्म: पाठ्यक्रम डाटा ===================== */
-      var E_LEARNING_COURSES = [
-        { icon:"🔢", title:"गणित", level:"कक्षा ६–८", lessons:[
-          "सङ्ख्या र सेट (Number & Set)", "भिन्न र दशमलव", "प्रतिशत र लाभ-हानि",
-          "समानुपात र अनुपात", "आधारभूत ज्यामिति", "क्षेत्रफल र परिमिति" ] },
-        { icon:"🔬", title:"विज्ञान", level:"कक्षा ६–८", lessons:[
-          "सजीव र निर्जीव", "पदार्थको अवस्था", "बल र गति", "ऊर्जाका स्रोत",
-          "हाम्रो वातावरण", "सामान्य विज्ञान प्रयोग" ] },
-        { icon:"📘", title:"नेपाली", level:"कक्षा ६–८", lessons:[
-          "वर्ण र शब्द भेद", "सन्धि र समास", "निबन्ध लेखन", "पत्र लेखन",
-          "कथा र कविता बुझाइ", "व्याकरण अभ्यास" ] },
-        { icon:"🇬🇧", title:"अंग्रेजी", level:"कक्षा ६–८", lessons:[
-          "Parts of Speech", "Tenses", "Simple Sentences", "Reading Comprehension",
-          "Letter Writing", "Vocabulary Building" ] },
-        { icon:"🌍", title:"सामाजिक अध्ययन", level:"कक्षा ६–८", lessons:[
-          "नेपालको भूगोल", "नेपालको इतिहास", "स्थानीय सरकार", "नागरिक अधिकार र कर्तव्य",
-          "जनसंख्या र समाज", "अर्थतन्त्रको आधारभूत ज्ञान" ] },
-        { icon:"💻", title:"कम्प्युटर र डिजिटल सीप", level:"सबै उमेर", lessons:[
-          "कम्प्युटरका भागहरू", "टाइपिङ अभ्यास", "इन्टरनेट र सुरक्षा",
-          "मोबाइल एप प्रयोग", "डिजिटल तथ्याङ्क के हो" ] }
-      ];
-
-      /* ===================== ई-लर्निङ प्लेटफर्म: अभ्यास प्रश्नहरू ===================== */
-      var E_LEARNING_QUIZ = {
-        "गणित": [
-          { q:"१२ र १८ को लघुत्तम समापवर्त्य (LCM) कति हो?", opts:["२४","३६","४८","१०८"], a:1, ex:"१२ र १८ दुवैलाई भाग दिने सबैभन्दा सानो सङ्ख्या ३६ हो।" },
-          { q:"२५% लाई भिन्नमा लेख्दा के हुन्छ?", opts:["१/२","१/४","१/५","३/४"], a:1, ex:"२५% = २५/१०० = १/४।" },
-          { q:"त्रिभुजको तीन कोणको जोड कति डिग्री हुन्छ?", opts:["९०°","१२०°","१८०°","३६०°"], a:2, ex:"जुनसुकै त्रिभुजका तीनै कोणको जोड सधैं १८०° हुन्छ।" },
-          { q:"७ × ८ = ?", opts:["४८","५४","५६","६३"], a:2, ex:"७ लाई ८ पटक जोड्दा ५६ हुन्छ।" },
-          { q:"एउटा वस्तु १०० रुपैयाँमा किनेर १२० मा बेच्दा लाभ प्रतिशत कति?", opts:["१०%","१५%","२०%","२५%"], a:2, ex:"लाभ = २०, लाभ% = (२०/१००)×१०० = २०%।" }
-        ],
-        "विज्ञान": [
-          { q:"बिरुवाले खाना बनाउने प्रक्रियालाई के भनिन्छ?", opts:["श्वासप्रश्वास","प्रकाश संश्लेषण","वाष्पीकरण","निषेचन"], a:1, ex:"बिरुवाले सूर्यको प्रकाश प्रयोग गरेर खाना बनाउने प्रक्रियालाई प्रकाश संश्लेषण भनिन्छ।" },
-          { q:"पानीको रासायनिक सूत्र के हो?", opts:["CO₂","O₂","H₂O","NaCl"], a:2, ex:"पानी दुई हाइड्रोजन र एउटा अक्सिजन परमाणुबाट बन्छ — H₂O।" },
-          { q:"मानिसको शरीरमा रगत पम्प गर्ने अंग कुन हो?", opts:["फोक्सो","मुटु","मिर्गौला","कलेजो"], a:1, ex:"मुटुले सिङ्गो शरीरमा रगत सञ्चार गर्छ।" },
-          { q:"सबैभन्दा नजिकको ग्रह सूर्यबाट कुन हो?", opts:["शुक्र","बुध","पृथ्वी","मंगल"], a:1, ex:"बुध (Mercury) सूर्यको सबैभन्दा नजिक रहेको ग्रह हो।" },
-          { q:"बरफ पग्लेर के बन्छ?", opts:["वाफ","ग्यास","पानी","धुवाँ"], a:2, ex:"ठोस बरफ तताउँदा तरल पानीमा परिणत हुन्छ।" }
-        ],
-        "नेपाली": [
-          { q:"'क, ख, ग, घ' लाई के भनिन्छ?", opts:["स्वर वर्ण","व्यञ्जन वर्ण","संयुक्त वर्ण","अर्धस्वर"], a:1, ex:"'क' देखि 'ह' सम्मका वर्णहरूलाई व्यञ्जन वर्ण भनिन्छ।" },
-          { q:"'विद्यालय' शब्दमा कुन सन्धि छ?", opts:["स्वर सन्धि","व्यञ्जन सन्धि","विसर्ग सन्धि","कुनै पनि होइन"], a:0, ex:"'विद्या' + 'आलय' = 'विद्यालय' — यो स्वर सन्धिको उदाहरण हो।" },
-          { q:"निबन्धको सुरुवातलाई के भनिन्छ?", opts:["निष्कर्ष","भूमिका","विषयवस्तु","समापन"], a:1, ex:"निबन्धको सुरुको अंशलाई भूमिका भनिन्छ।" },
-          { q:"'राम पढ्छ' वाक्यमा क्रिया पद कुन हो?", opts:["राम","पढ्छ","राम पढ्छ","कुनै होइन"], a:1, ex:"'पढ्छ' ले कामलाई जनाउँछ, त्यसैले यो क्रिया पद हो।" },
-          { q:"पत्र लेख्दा अन्त्यमा के लेखिन्छ?", opts:["विषय","मिति","हस्ताक्षर","ठेगाना"], a:2, ex:"पत्रको अन्त्यमा लेख्नेको नाम/हस्ताक्षर राखिन्छ।" }
-        ],
-        "अंग्रेजी": [
-          { q:"Choose the correct verb: She ___ to school every day.", opts:["go","goes","going","gone"], a:1, ex:"With 'she' (third person singular), we use 'goes'." },
-          { q:"What is the plural of 'child'?", opts:["childs","childes","children","child's"], a:2, ex:"'Child' has an irregular plural: 'children'." },
-          { q:"Which word is a noun?", opts:["Quickly","Beautiful","Happiness","Run"], a:2, ex:"'Happiness' names a feeling/quality, so it is a noun." },
-          { q:"Fill in the blank: I ___ my homework yesterday.", opts:["do","did","done","doing"], a:1, ex:"Past simple tense of 'do' is 'did'." },
-          { q:"Which is the correct greeting in a formal letter?", opts:["Hey!","Dear Sir/Madam,","Yo,","What's up"], a:1, ex:"Formal letters begin with 'Dear Sir/Madam,'." }
-        ],
-        "सामाजिक अध्ययन": [
-          { q:"नेपालको राष्ट्रिय फूल कुन हो?", opts:["गुराँस","कमल","सूर्यमुखी","गुलाफ"], a:0, ex:"गुराँस (Rhododendron) नेपालको राष्ट्रिय फूल हो।" },
-          { q:"नेपालमा कति प्रदेश छन्?", opts:["५","६","७","८"], a:2, ex:"सङ्घीय संरचना अनुसार नेपालमा ७ वटा प्रदेश छन्।" },
-          { q:"स्थानीय तहको कार्यकारी प्रमुखलाई के भनिन्छ?", opts:["प्रधानमन्त्री","मुख्यमन्त्री","अध्यक्ष/प्रमुख","राष्ट्रपति"], a:2, ex:"गाउँपालिका/नगरपालिकाको प्रमुखलाई अध्यक्ष वा प्रमुख भनिन्छ।" },
-          { q:"नेपालको सबैभन्दा अग्लो हिमशिखर कुन हो?", opts:["अन्नपूर्ण","सगरमाथा","धौलागिरी","कञ्चनजङ्घा"], a:1, ex:"सगरमाथा (Everest) विश्वकै सबैभन्दा अग्लो हिमशिखर हो।" },
-          { q:"मतदान गर्न न्यूनतम उमेर कति चाहिन्छ?", opts:["१६ वर्ष","१८ वर्ष","२० वर्ष","२१ वर्ष"], a:1, ex:"नेपालमा १८ वर्ष पुगेपछि मतदान गर्न पाइन्छ।" }
-        ],
-        "कम्प्युटर र डिजिटल सीप": [
-          { q:"कम्प्युटरको 'दिमाग' भनेर चिनिने भाग कुन हो?", opts:["मनिटर","किबोर्ड","CPU","माउस"], a:2, ex:"CPU (Central Processing Unit) ले सबै प्रशोधन कार्य गर्छ, त्यसैले यसलाई 'दिमाग' भनिन्छ।" },
-          { q:"इन्टरनेटमा सुरक्षित रहन के गर्नुपर्छ?", opts:["पासवर्ड सबैलाई दिने","अनजान लिङ्कमा क्लिक गर्ने","पासवर्ड गोप्य राख्ने","सबै जानकारी सार्वजनिक राख्ने"], a:2, ex:"पासवर्ड कसैलाई नदिई गोप्य राख्नु सुरक्षाको पहिलो नियम हो।" },
-          { q:"WWW को पूरा रूप के हो?", opts:["World Wide Web","World Web Wide","Wide World Web","Web World Wide"], a:0, ex:"WWW = World Wide Web।" },
-          { q:"फाइल सुरक्षित (save) गर्न प्रायः कुन सर्टकट प्रयोग गरिन्छ?", opts:["Ctrl+C","Ctrl+V","Ctrl+S","Ctrl+Z"], a:2, ex:"Ctrl+S ले हालको फाइल सुरक्षित (save) गर्छ।" },
-          { q:"मोबाइल एपमा नयाँ खाता खोल्दा के आवश्यक पर्न सक्छ?", opts:["आफ्नो पासवर्ड मात्र", "इमेल वा फोन नम्बर", "अरूको पासवर्ड", "कुनै पनि जानकारी चाहिँदैन"], a:1, ex:"प्रायः एपहरूमा खाता खोल्न आफ्नै इमेल वा फोन नम्बर चाहिन्छ।" }
-        ]
-      };
-
-      /* ===================== ई-लर्निङ: प्रगति localStorage मा राख्ने ===================== */
-      function elearnGetProgress() {
-        try { return JSON.parse(localStorage.getItem("elearnProgress") || "{}"); }
-        catch (e) { return {}; }
-      }
-      function elearnSaveProgress(p) {
-        try { localStorage.setItem("elearnProgress", JSON.stringify(p)); } catch (e) {}
-      }
-      function elearnGetBestScores() {
-        try { return JSON.parse(localStorage.getItem("elearnBestScores") || "{}"); }
-        catch (e) { return {}; }
-      }
-      function elearnSaveBestScore(subject, score, total) {
-        var best = elearnGetBestScores();
-        var prev = best[subject];
-        if (!prev || score > prev.score) best[subject] = { score: score, total: total };
-        try { localStorage.setItem("elearnBestScores", JSON.stringify(best)); } catch (e) {}
-      }
-
-      var ELEARN_CURRENT_TAB = "resources";
-      var ELEARN_QUIZ_STATE = null; /* { subject, order:[idx...], pos, score } */
-
       function openElearning() {
-        elearnShowTab(ELEARN_CURRENT_TAB || "resources");
-        showScreen("screen-elearning");
-      }
-
-      function elearnShowTab(tab) {
-        ELEARN_CURRENT_TAB = tab;
-        var tabsWrap = document.getElementById("elearn-tabs");
-        var btns = tabsWrap.querySelectorAll(".elearn-tab");
-        var tabOrder = ["resources", "courses", "practice"];
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = "elearn-tab" + (tabOrder[i] === tab ? " elearn-active" : "");
-        }
-        if (tab === "resources") elearnRenderResources();
-        else if (tab === "courses") elearnRenderCourses();
-        else elearnRenderPracticeHome();
-      }
-
-      function elearnRenderResources() {
-        var html =
-          '<div class="neu-card form-hint" style="margin-bottom:14px;">' +
-            '💻 निःशुल्क ई-पुस्तक, ई-पाठ र शैक्षिक वेबसाइट। कुनै लिङ्कमा क्लिक गर्दा नयाँ ट्याबमा खुल्छ।' +
-          '</div><div class="loksewa-list">';
+        var container = document.getElementById("elearning-list");
+        var html = "";
         for (var i = 0; i < E_LEARNING_LINKS.length; i++) {
           var it = E_LEARNING_LINKS[i];
           html +=
@@ -11020,158 +10906,8 @@ body{top:0!important}
               '</div>' +
             '</a>';
         }
-        html += '</div>';
-        document.getElementById("elearn-content").innerHTML = html;
-      }
-
-      function elearnRenderCourses() {
-        var progress = elearnGetProgress();
-        var html =
-          '<div class="neu-card form-hint" style="margin-bottom:13px;">' +
-            '🎓 तल आफ्नो विषय छान्नुहोस् र पाठहरू हेर्नुहोस्। पूरा गरेको पाठमा ✓ थिचेर आफ्नो प्रगति राख्नुहोस्।' +
-          '</div>';
-        for (var ci = 0; ci < E_LEARNING_COURSES.length; ci++) {
-          var c = E_LEARNING_COURSES[ci];
-          var done = (progress[ci] || []).length;
-          var total = c.lessons.length;
-          var pct = Math.round((done / total) * 100);
-          html +=
-            '<div class="elearn-course-card">' +
-              '<div class="elearn-course-head" onclick="elearnToggleCourse(' + ci + ')">' +
-                '<div class="elearn-course-icon">' + c.icon + '</div>' +
-                '<div style="flex:1;">' +
-                  '<div class="elearn-course-title">' + escapeHtml(c.title) + '</div>' +
-                  '<div class="elearn-course-meta">' + escapeHtml(c.level) + ' · ' + done + '/' + total + ' पाठ पूरा</div>' +
-                  '<div class="elearn-progress-wrap"><div class="elearn-progress-bar" style="width:' + pct + '%;"></div></div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="elearn-lessons" id="elearn-lessons-' + ci + '">';
-          for (var li = 0; li < c.lessons.length; li++) {
-            var isDone = (progress[ci] || []).indexOf(li) !== -1;
-            html +=
-              '<div class="elearn-lesson-row" onclick="elearnToggleLesson(' + ci + ',' + li + ')">' +
-                '<div class="elearn-lesson-check' + (isDone ? ' elearn-done' : '') + '">' + (isDone ? '✓' : '') + '</div>' +
-                '<div class="elearn-lesson-text' + (isDone ? ' elearn-lesson-done-text' : '') + '">' + escapeHtml(c.lessons[li]) + '</div>' +
-              '</div>';
-          }
-          html += '</div></div>';
-        }
-        document.getElementById("elearn-content").innerHTML = html;
-      }
-
-      function elearnToggleCourse(ci) {
-        var el = document.getElementById("elearn-lessons-" + ci);
-        if (el) el.classList.toggle("elearn-open");
-      }
-
-      function elearnToggleLesson(ci, li) {
-        var progress = elearnGetProgress();
-        if (!progress[ci]) progress[ci] = [];
-        var pos = progress[ci].indexOf(li);
-        if (pos === -1) progress[ci].push(li); else progress[ci].splice(pos, 1);
-        elearnSaveProgress(progress);
-        var wasOpen = document.getElementById("elearn-lessons-" + ci).classList.contains("elearn-open");
-        elearnRenderCourses();
-        if (wasOpen) elearnToggleCourse(ci);
-      }
-
-      function elearnRenderPracticeHome() {
-        var best = elearnGetBestScores();
-        var subjects = Object.keys(E_LEARNING_QUIZ);
-        var icons = { "गणित":"🔢", "विज्ञान":"🔬", "नेपाली":"📘", "अंग्रेजी":"🇬🇧", "सामाजिक अध्ययन":"🌍", "कम्प्युटर र डिजिटल सीप":"💻" };
-        var html =
-          '<div class="neu-card form-hint" style="margin-bottom:13px;">' +
-            '✍️ विषय छान्नुहोस् र ५ प्रश्नको छोटो अभ्यास गर्नुहोस्। हरेक उत्तरपछि सही जवाफ र व्याख्या देखिन्छ।' +
-          '</div><div class="elearn-subject-grid">';
-        for (var i = 0; i < subjects.length; i++) {
-          var s = subjects[i];
-          var b = best[s];
-          html +=
-            '<div class="elearn-subject-tile" onclick="elearnStartQuiz(\'' + s + '\')">' +
-              '<span class="es-icon">' + (icons[s] || "📖") + '</span>' + escapeHtml(s) +
-              (b ? '<div class="es-best">उत्कृष्ट: ' + b.score + '/' + b.total + '</div>' : '<div class="es-best">&nbsp;</div>') +
-            '</div>';
-        }
-        html += '</div>';
-        document.getElementById("elearn-content").innerHTML = html;
-      }
-
-      function elearnShuffle(arr) {
-        var a = arr.slice();
-        for (var i = a.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var t = a[i]; a[i] = a[j]; a[j] = t;
-        }
-        return a;
-      }
-
-      function elearnStartQuiz(subject) {
-        var bank = E_LEARNING_QUIZ[subject];
-        if (!bank) return;
-        var order = elearnShuffle(bank.map(function (_, i) { return i; })).slice(0, 5);
-        ELEARN_QUIZ_STATE = { subject: subject, order: order, pos: 0, score: 0, answered: false };
-        elearnRenderQuizQuestion();
-      }
-
-      function elearnRenderQuizQuestion() {
-        var st = ELEARN_QUIZ_STATE;
-        if (!st) return;
-        var bank = E_LEARNING_QUIZ[st.subject];
-        var q = bank[st.order[st.pos]];
-        st.answered = false;
-        var html =
-          '<div class="elearn-quiz-progress">' + escapeHtml(st.subject) + ' · प्रश्न ' + (st.pos + 1) + '/' + st.order.length +
-            ' · स्कोर ' + st.score + '</div>' +
-          '<div class="neu-card" style="padding:16px;">' +
-            '<div class="elearn-quiz-q">' + escapeHtml(q.q) + '</div><div id="elearn-quiz-opts">';
-        for (var i = 0; i < q.opts.length; i++) {
-          html += '<button type="button" class="neu-btn elearn-quiz-opt" onclick="elearnAnswerQuiz(' + i + ')">' + escapeHtml(q.opts[i]) + '</button>';
-        }
-        html += '</div><div id="elearn-quiz-explain"></div>' +
-          '<button type="button" class="neu-btn neu-btn-primary" style="width:100%;display:none;" id="elearn-quiz-next-btn" onclick="elearnNextQuestion()">अर्को प्रश्न →</button>' +
-        '</div>';
-        document.getElementById("elearn-content").innerHTML = html;
-      }
-
-      function elearnAnswerQuiz(choice) {
-        var st = ELEARN_QUIZ_STATE;
-        if (!st || st.answered) return;
-        st.answered = true;
-        var bank = E_LEARNING_QUIZ[st.subject];
-        var q = bank[st.order[st.pos]];
-        var opts = document.querySelectorAll("#elearn-quiz-opts .elearn-quiz-opt");
-        for (var i = 0; i < opts.length; i++) {
-          opts[i].disabled = true;
-          if (i === q.a) opts[i].classList.add("elearn-correct");
-          else if (i === choice) opts[i].classList.add("elearn-wrong");
-        }
-        if (choice === q.a) st.score++;
-        document.getElementById("elearn-quiz-explain").innerHTML =
-          '<div class="elearn-quiz-explain">' + (choice === q.a ? '✅ सही! ' : '❌ अर्को प्रयास गर्नुहोस्। ') + escapeHtml(q.ex) + '</div>';
-        var nextBtn = document.getElementById("elearn-quiz-next-btn");
-        nextBtn.style.display = "block";
-        if (st.pos === st.order.length - 1) nextBtn.textContent = "नतिजा हेर्नुहोस् →";
-      }
-
-      function elearnNextQuestion() {
-        var st = ELEARN_QUIZ_STATE;
-        if (!st) return;
-        if (st.pos < st.order.length - 1) {
-          st.pos++;
-          elearnRenderQuizQuestion();
-        } else {
-          elearnSaveBestScore(st.subject, st.score, st.order.length);
-          var html =
-            '<div class="neu-card" style="padding:22px 16px;text-align:center;">' +
-              '<div style="font-size:40px;">' + (st.score >= 4 ? '🎉' : st.score >= 2 ? '👍' : '💪') + '</div>' +
-              '<div class="elearn-result-score">' + st.score + '/' + st.order.length + '</div>' +
-              '<div class="elearn-result-label">' + escapeHtml(st.subject) + ' अभ्यासको नतिजा</div>' +
-              '<button type="button" class="neu-btn neu-btn-primary" style="width:100%;margin-bottom:9px;" onclick="elearnStartQuiz(\'' + st.subject + '\')">फेरि अभ्यास गर्नुहोस्</button>' +
-              '<button type="button" class="neu-btn" style="width:100%;" onclick="elearnRenderPracticeHome()">← अर्को विषय छान्नुहोस्</button>' +
-            '</div>';
-          document.getElementById("elearn-content").innerHTML = html;
-          ELEARN_QUIZ_STATE = null;
-        }
+        container.innerHTML = html;
+        showScreen("screen-elearning");
       }
 
       function openKids() {
@@ -11709,7 +11445,20 @@ body{top:0!important}
       <button class="neu-btn" type="button" role="tab" aria-selected="false" onclick="openGovDirectory()" style="font-weight:800;">मोलुङ गाउँपालिका डिजिटल आर्काइभ ↗</button>
     </div>
     <div class="neu-card" style="padding:16px;margin-top:14px;">
-      <h2 style="margin:0 0 12px;">वर्ष समूह तथा विषयअनुसार अभिलेख खोज्नुहोस्</h2>
+      <h2 style="margin:0 0 10px;">अभिलेख खोज्नुहोस्</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="all" style="font-size:12px;padding:6px 12px;font-weight:700;">सबै</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="profile" style="font-size:12px;padding:6px 12px;">📋 परिचय</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="education" style="font-size:12px;padding:6px 12px;">🏫 शिक्षा</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="health" style="font-size:12px;padding:6px 12px;">🏥 स्वास्थ्य</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="agriculture" style="font-size:12px;padding:6px 12px;">🌾 कृषि</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="budget" style="font-size:12px;padding:6px 12px;">💰 बजेट</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="roads" style="font-size:12px;padding:6px 12px;">🛣️ सडक</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="water" style="font-size:12px;padding:6px 12px;">💧 खानेपानी</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="tourism" style="font-size:12px;padding:6px 12px;">🏞️ पर्यटन</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="projects" style="font-size:12px;padding:6px 12px;">🏗️ आयोजना</button>
+        <button type="button" class="neu-chip sha-cat-quick" data-cat="services" style="font-size:12px;padding:6px 12px;">📑 सेवा</button>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
         <label>आर्थिक/अभिलेख वर्ष
           <select id="sha-year" class="neu-input" style="width:100%;margin-top:5px;padding:10px;"><option value="all">सबै वर्ष</option><option>२०७८</option><option>२०७९/८०</option><option>२०८०/८१</option><option>२०८१/८२</option><option>२०८२/८३</option><option>२०८३/८४</option></select>
@@ -11718,10 +11467,20 @@ body{top:0!important}
           <select id="sha-category" class="neu-input" style="width:100%;margin-top:5px;padding:10px;"><option value="all">सबै विषय</option><option value="profile">वडा परिचय तथा जनसङ्ख्या</option><option value="education">शिक्षा</option><option value="health">स्वास्थ्य</option><option value="agriculture">कृषि तथा पशुपालन</option><option value="budget">बजेट तथा खर्च</option><option value="roads">सडक तथा पुल</option><option value="water">खानेपानी तथा सरसफाइ</option><option value="tourism">पर्यटन तथा संस्कृति</option><option value="projects">विकास आयोजना</option><option value="services">नागरिक सेवा</option></select>
         </label>
         <label style="grid-column:1/-1;">शब्दबाट खोज्नुहोस्
-          <input id="sha-search" class="neu-input" type="search" placeholder="जस्तै: विद्यालय, खानेपानी, बजेट, सडक..." style="width:100%;margin-top:5px;padding:10px;"/>
+          <input id="sha-search" class="neu-input" type="search" placeholder="जस्तै: विद्यालय, खानेपानी, बजेट, सडक, पुल, मन्दिर..." style="width:100%;margin-top:5px;padding:10px;"/>
+        </label>
+        <label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary,#57534e);">
+          <input id="sha-verified-only" type="checkbox" style="width:18px;height:18px;cursor:pointer;"/>
+          <span>केवल प्रमाणित स्रोतमा आधारित अभिलेखहरू हेर्नुहोस्</span>
         </label>
       </div>
-      <div id="sha-results" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px;"></div>
+      <div id="sha-results" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px;"></div>
+    </div>
+    <div class="neu-card" style="padding:16px;margin-top:14px;font-size:12px;line-height:1.9;color:var(--text-secondary,#57534e);">
+      <strong style="color:var(--text-main,#1f1712);font-size:13px;">स्रोत र अपडेट मिति</strong><br/>
+      मूल स्रोत: श्रीचौर वडा ६ सूचनात्मक प्रोफाइल · जनगणना २०७८ · वडा कार्यालय प्रतिवेदन (२०८१ साउन–पुस) · molungmun.gov.np · web.archive.org<br/>
+      अभिलेख अन्तिम अपडेट: २०८२ (हालको संस्करणमा) · स्रोतहरू अन्तिम रूपान्तरण गरिने क्रममा छन्।<br/>
+      <em>सूचना: यस अभिलेखमा केही तथ्याङ्कहरू "रुजु हुन बाँकी" वा "मूल कागजात आवश्यक" भनी लेखिएका छन्। प्रकाशन अघि वडा कार्यालयसँग (ward6.molungmun@gmail.com) अन्तिम रूपान्तरण गर्नुहोस्।</em>
     </div>
     <div class="neu-card" style="padding:16px;margin-top:14px;">
       <h2 style="margin-top:0;">अभिलेख अद्यावधिक गर्ने मापदण्ड</h2>
@@ -13182,23 +12941,137 @@ body{top:0!important}
     function openAbout() {
       showScreen("screen-about");
       var bodyEl = document.getElementById("about-body");
-      bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>विवरण लोड हुँदैछ...</div>';
+      var mapLabel = APP_CONFIG.DEFAULT_MAP_LABEL;
+      var mapCoords = APP_CONFIG.DEFAULT_MAP_COORDS;
 
-      fetch("2/intro.json")
-        .then(function (res) {
-          if (!res.ok) throw new Error("NOT_FOUND");
-          return res.text();
-        })
-        .then(function (rawText) {
-          bodyEl.innerHTML = renderAboutRawText(rawText);
-        })
-        .catch(function () {
-          bodyEl.innerHTML =
-            '<div class="neu-card state-box" style="margin-bottom:14px;">' +
-              'हाम्रो बारेमा विवरण (2/intro.json) चाँडै अद्यावधिक हुँदैछ।' +
-            '</div>' +
-            buildMapCardHtml(APP_CONFIG.DEFAULT_MAP_LABEL, APP_CONFIG.DEFAULT_MAP_COORDS);
-        });
+      var html = "";
+
+      // Main title
+      html += '<h1 class="about-main-title">हाम्रो बारेमा</h1>';
+
+      // Section 1: परिचय
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">१. परिचय</h2>';
+      html += '<p class="about-para">यो डिजिटल अभिलेख श्रीचौर (मोलुङ-६), ओखलढुङ्गा, कोशी प्रदेशका नागरिकका लागि तयार पारिएको छ। यसले वडा ६ को जनसङ्ख्या, भूगोल, शिक्षा, स्वास्थ्य, सडक, खानेपानी, कृषि, संस्कृति, पर्यटन र सार्वजनिक सम्पदा सम्बन्धी उपलब्ध आधिकारिक सूचना एकत्र गर्दछ।</p>';
+      html += '<p class="about-para">नेपालको कोशी प्रदेश अन्तर्गत पर्ने ओखलढुङ्गा जिल्लाको मध्य भागमा अवस्थित थोलेदेम्बा सिरानबाट बगेको शिवदुती गङ्गा — "मोलुङ खोला" — को नामबाट साबिकका गाविस कुन्तादेवी, वरुणेश्वर (१–८), हर्कपुर, प्राप्चा, श्रीचौर, रागादिप र पात्ले (१, २, ७–९) समाहित गरी सिमाङ्कन गरिएको भौगोलिक क्षेत्र "मोलुङ गाउँपालिका" को नामले नामाङ्कित छ।</p>';
+      html += '<p class="about-para">ओखलढुङ्गा जिल्लाको सदरमुकाम सि.न.पा ओखलढुङ्गाबाट २३ कि.मि. पश्चिम सडक यात्रा गरेपछि यो गाउँपालिकाको केन्द्र प्राप्चा–देउराली पुग्न सकिन्छ। जिल्लाका ८ स्थानीय तह मध्ये यस मोलुङ गाउँपालिकाको जनसंख्या १६,४४० र क्षेत्रफल ११२ वर्ग कि.मि. रहेको छ।</p>';
+      html += '<p class="about-para">मोलुङ गाउँपालिकाको नारा: "कृषि र पर्यटनमा आधारित समृद्ध मोलुङ"। पालिकाको कार्यालय प्राप्चा, ओखलढुङ्गामा रहेको छ।</p>';
+      html += '</div>';
+
+      // Section 2: प्रशासनिक स्थिति
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">२. प्रशासनिक स्थिति</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><span class="about-key">स्थानीय तह:</span> मोलुङ गाउँपालिका</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा:</span> ६ — श्रीचौर</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">जिल्ला:</span> ओखलढुङ्गा</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">प्रदेश:</span> कोशी प्रदेश (प्रदेश १)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पूर्व संरचना:</span> साबिक श्रीचौर गाविसका वडा ४–९</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा क्षेत्रफल:</span> १८.३७ वर्ग कि.मि.</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पालिका क्षेत्रफल:</span> १११.४७ वर्ग कि.मि. (२०८२ अध्ययन)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">उचाइ:</span> पालिका ६१२–२,९६९ मि.; वडा ६: १,१६२–२,५९१ मि.</li>';
+      html += '</ul>';
+      html += '</div>';
+
+      // Section 3: जनसङ्ख्या
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">३. जनसङ्ख्या र घरपरिवार</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा ६ जनसङ्ख्या:</span> २,३२५ (जनगणना २०७८)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">घरपरिवार:</span> ५२७</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पुरुष:</span> १,१६६ (५०.२%)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">महिला:</span> १,१५९ (४९.८%)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">लैङ्गिक अनुपात:</span> १००.६</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">औसत परिवार आकार:</span> ४.४</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पालिका कुल जनसङ्ख्या:</span> १६,४४० (जनगणना २०७८)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पालिका घरपरिवार:</span> ४,०६९</li>';
+      html += '</ul>';
+      html += '</div>';
+
+      // Section 4: शिक्षा
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">४. शिक्षा र विद्यालय</h2>';
+      html += '<p class="about-para">वडा ६ मा करिब २० वटा विद्यालय भवन र २ वटा निजी विद्यालय/५ वटा भवन उपलब्ध छ। पालिका-स्तरमा ३८ विद्यालय (२७ प्री-स्कुल, ३८ आधारभूत, १० माध्यमिक) सञ्चालनमा छन्। पालिकाको साक्षरता दर ७३.८५% (पुरुष ८०.७४%, महिला ६७.३९%) हो।</p>';
+      html += '<p class="about-para">वडा ६ मा उल्लेखित विद्यालयहरू: कालिका माध्यमिक विद्यालय, चम्पादेवी इङ्लिस बोर्डिङ स्कुल, सिंहदेवी आधारभूत विद्यालय (चेप्ते), श्रीछुच्चेढुङ्गा आधारभूत विद्यालय, शहीदपेशल आधारभूत विद्यालय।</p>';
+      html += '</div>';
+
+      // Section 5: स्वास्थ्य
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">५. स्वास्थ्य</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item">वडा कार्यालय भवन — १</li>';
+      html += '<li class="about-bullet-item">प्रहरी चौकी — १</li>';
+      html += '<li class="about-bullet-item">हेल्थ पोस्ट — २, स्वास्थ्य चौकी — १</li>';
+      html += '<li class="about-bullet-item">चौतारा, कुवा, धारा र प्रतीक्षालयहरू</li>';
+      html += '</ul>';
+      html += '</div>';
+
+      // Section 6: सडक र पुल
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">६. सडक र पुल</h2>';
+      html += '<p class="about-para">वडा ६ मा ११ वटा ग्रामीण कृषि सडक मार्ग सूचीकृत छन्। ९ वटा पुल/झोलुङ्गे पुल उपलब्ध छन्: सेलेले ट्रस पुल, चेते–थरे झोलुङ्गे पुल, बीचटोल–दुले–फाल्टे झोलुङ्गे पुल, मोल्डु खोला–फाल्टे झोलुङ्गे पुल, बर्दी–आखरबोटे झोलुङ्गे पुल, बर्दी–पाले झोलुङ्गे पुल, खोलाबर्क–पाले झोलुङ्गे पुल, दमार–ललेबरी र काटे पुल, मिरसे–भोटेबोर झोलुङ्गे पुल।</p>';
+      html += '</div>';
+
+      // Section 7: खानेपानी
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">७. खानेपानी र ऊर्जा</h2>';
+      html += '<p class="about-para">११ वटा खानेपानी योजना नाम उल्लेखित छन्: साड्ले, धर्मशाला, बहिरेखोला, मंगलबारे, भंगे, गुफाडाँडा, निवारे, तर्के, मजुवा, चैते र चौकी। सबै बस्तीमा विद्युत सेवा पुगेको छ। डाँग्रा र चेतेमा २ माइक्रो हाइड्रो तथा २ पेल्ट्रिक सेट सञ्चालनमा छ। नेपाल टेलिकम र एनसेल सेवा उपलब्ध छ।</p>';
+      html += '</div>';
+
+      // Section 8: संस्कृति र पर्यटन
+      html += '<div class="about-card neu-card">';
+      html += '<h2 class="about-sub-title">८. संस्कृति, धार्मिक र पर्यटकीय सम्पदा</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><strong>धार्मिक स्थल:</strong> मंगलबारे शिव मन्दिर, कालिका देवी (सोलाखर्क), सेती देवी (किरेडाँडा/च्याते), पकर्री सिंह देवी, भालुखर्क भूमेस्थान, मंसिरे देवस्थान, घुमाउने माने (६ वटा), धियोतिथ/उर्ग छोगालिड गुम्बा, जलजलेश्वर महादेव मन्दिर, कुन्तादेवी रामपुर</li>';
+      html += '<li class="about-bullet-item"><strong>पर्यटकीय स्थल:</strong> तिनतले डाँडा, मोल्डु खोला संगम, घाँसे मैदान, सखरेको मनोरम दृश्य (मोलुङ-८), रामपुरटार बस्ती (मोलुङ-२)</li>';
+      html += '<li class="about-bullet-item"><strong>मेला:</strong> आहालचौरे मेला, मंसिरे मेला</li>';
+      html += '<li class="about-bullet-item"><strong>लोकप्रिय कला:</strong> बालन-संगिनी, पञ्चेबाजा, नौमती, ढोल, मादल, खैँजडी, डम्फु, बिनायो, मुर्चुङ्गा, झ्याली</li>';
+      html += '</ul>';
+      html += '</div>';
+
+      // Section 9: सेवा सांख्यिकी
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">९. २०८१/८२ सेवा सांख्यिकी (साउन–मंसिर)</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><span class="about-key">जन्मदर्ता:</span> ४०</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">विवाह दर्ता:</span> ११</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">मृत्यु दर्ता:</span> ८</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">नागरिकता सिफारिस:</span> ३३</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">विविध प्रमाणित:</span> ५२</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">सामाजिक सुरक्षा नयाँ:</span> ९ / नवीकरण २१६</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">अन्य सिफारिस:</span> ३३६</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">सङ्कलित राजस्व:</span> रु. ६३,९१५.५०</li>';
+      html += '</ul>';
+      html += '</div>';
+
+      // Section 10: सम्पर्क
+      html += '<div class="neu-card about-card">';
+      html += '<h2 class="about-sub-title">१०. सम्पर्क र कार्यालय</h2>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा ६ (श्रीचौर):</span> ९८६०७४७६३२</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा इमेल:</span> ward6.molungmun@gmail.com</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">वडा अध्यक्ष:</span> मान सिङ तामाङ (का.वा.)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पालिका अध्यक्ष:</span> उत्तम राई</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">उपाध्यक्ष:</span> उर्मिला खत्याङ्वा</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">प्रमुख प्रशासकीय अधिकृत:</span> नागेन्द्रप्रसाद तिमल्सिना</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">तालुकारा अधिकृत:</span> संतोष गाउँ (९८५२८४०५०२)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">पालिका कार्यालय:</span> प्राप्चा, ओखलढुङ्गा</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">फोन:</span> ०३७–५९०३१० / ९८५२८४०५०१</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">इमेल:</span> molungrm@gmail.com</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">फेसबुक:</span> molunggaupalikaprapcha</li>';
+      html += '</ul>';
+      html += '<p class="about-para"><strong>कार्यालय समय:</strong></p>';
+      html += '<ul class="about-bullet-list">';
+      html += '<li class="about-bullet-item"><span class="about-key">सर्दियो (का. १६ – मा. १५):</span> बिहान ९:०० – साँझ ४:०० (सोम–शुक्र)</li>';
+      html += '<li class="about-bullet-item"><span class="about-key">गर्मी (मा. १६ – का. १५):</span> बिहान ९:०० – साँझ ५:०० (सोम–शुक्र)</li>';
+      html += '</ul>';
+      html += '<p class="about-para" style="font-size:13px;color:var(--text-muted);margin-top:12px;">स्रोतहरू: molungmun.gov.np, जनगणना २०७८, मोलुङ गाउँपालिका अध्ययन प्रतिवेदन २०८२, वडा ६ स्वतः प्रकाशन २०८१/८२। केही तथ्याङ्क पुनःप्रमाणिकरण आवश्यक छ।</p>';
+      html += '</div>';
+
+      // Map card
+      html += buildMapCardHtml(mapLabel, mapCoords);
+
+      bodyEl.innerHTML = html;
     }
 
     function renderAboutRawText(rawText) {
@@ -15456,17 +15329,101 @@ body{top:0!important}
       renderShreechaurArchive();
     };
     const shreechaurArchiveRecords = [
-      {year:"२०७८",category:"profile",title:"वडा नं. ६ को आधारभूत जनसङ्ख्या",description:"जनगणना २०७८ अनुसार कुल जनसङ्ख्या २,३२५। ऐतिहासिक आधाररेखा; हालको जनसङ्ख्या होइन।",status:"ऐतिहासिक स्रोतमा आधारित"},
-      {year:"२०७८",category:"profile",title:"वडा क्षेत्रफल",description:"उपलब्ध प्रतिवेदनमा वडा नं. ६ को क्षेत्रफल १८.३७ वर्ग कि.मि. उल्लेख। मूल प्रतिवेदनसँग अन्तिम रुजु आवश्यक।",status:"रुजु गर्नुपर्ने"},
-      {year:"२०८०/८१",category:"education",title:"विद्यालय तथा शैक्षिक अवस्था",description:"विद्यालयको नाम, तह, विद्यार्थी, शिक्षक, भौतिक अवस्था र वार्षिक उपलब्धि मूल शिक्षा अभिलेखबाट थपिनेछ।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८०/८१",category:"health",title:"स्वास्थ्य संस्था तथा सेवा",description:"स्वास्थ्य चौकी/एकाइ, जनशक्ति, सेवा, खोप र स्वास्थ्य सूचकको प्रमाणित विवरण थपिनेछ।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८०/८१",category:"agriculture",title:"कृषि तथा पशुपालन",description:"खेतीयोग्य क्षेत्र, प्रमुख बाली, पशुपालन, कृषक समूह र अनुदान कार्यक्रमका तथ्याङ्क थपिनेछन्।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८०/८१",category:"budget",title:"वार्षिक बजेट तथा खर्च",description:"वडा/पालिका स्रोतका स्वीकृत बजेट, योजना-वार विनियोजन, खर्च र प्रगति विवरण मूल बजेट पुस्तिकाबाट थपिनेछ।",status:"मूल कागजात आवश्यक"},
-      {year:"२०८१/८२",category:"roads",title:"सडक तथा पुलको अवस्था",description:"सडक खण्ड, लम्बाइ, स्तरोन्नति, पुल/कल्भर्ट, लागत र सम्पन्न अवस्थाको विवरण थपिनेछ।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८१/८२",category:"water",title:"खानेपानी तथा सरसफाइ योजना",description:"मुहान, योजना, लाभान्वित घरधुरी, निर्माण/मर्मत अवस्था र पानीको गुणस्तर विवरण थपिनेछ।",status:"मूल कागजात आवश्यक"},
-      {year:"२०८१/८२",category:"tourism",title:"पर्यटन, सम्पदा तथा संस्कृति",description:"स्थानीय धार्मिक/सांस्कृतिक स्थल, पदमार्ग, सम्भावित गन्तव्य र संरक्षण गतिविधि स्रोतसहित अभिलेख गरिनेछ।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८२/८३",category:"projects",title:"वडागत विकास आयोजना",description:"आयोजनाको नाम, स्थान, बजेट, ठेकेदार/उपभोक्ता समिति, प्रगति र सम्पन्न मिति प्रमाणित कागजातबाट थपिनेछ।",status:"विवरण थप्न बाँकी"},
-      {year:"२०८२/८३",category:"services",title:"नागरिक सेवा तथा प्रशासनिक तथ्याङ्क",description:"घटना दर्ता, सिफारिस, सामाजिक सुरक्षा र राजस्वका वार्षिक तथ्याङ्क वडा कार्यालयको प्रतिवेदनबाट थपिनेछन्।",status:"विवरण थप्न बाँकी"}
+      {year:"२०७८",category:"profile",title:"वडा नं. ६ को आधारभूत जनसङ्ख्या",description:"जनगणना २०७८ अनुसार श्रीचौर वडा नं. ६ मा कुल २,३२५ जनसङ्ख्या, ५२७ घरपरिवार रहेका छन्। वडा साविक श्रीचौर गाविसका वडा नं. ४–९ को संयोजनबाट निर्मित हो।",status:"जनगणना २०७८ स्रोतमा आधारित",verified:true,
+       details:[
+         "कुल जनसङ्ख्या २,३२५ (पुरुष १,१६६ · महिला १,१५९)",
+         "कुल घरपरिवार ५२७; औसत परिवारको आकार ४.४",
+         "लैङ्गिक अनुपात: १००.६ पुरुष प्रति १०० महिला",
+         "उचाइ: करिब १,१६२–२,५९१ मिटर (समुद्री सतहबाट)",
+         "साविकको गाविसका वडा ४–९ संयोजनले नयाँ वडा नं. ६ निर्माण"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (जनगणना २०७८) · molungmun.gov.np",caution:"यसले जनगणना २०७८ को स्थिति मात्र देखाउँछ; हालको जनसङ्ख्या होइन।"},
+      {year:"२०७८",category:"profile",title:"वडा क्षेत्रफल र भू-उपयोग",description:"जिल्ला वस्तुगत विवरणअनुसार वडा नं. ६ को क्षेत्रफल १८.३७ वर्ग कि.मि. रहेको छ। खेती योग्य जमिन लगभग ५५.४८% र वनजंगल ४२.२९% रहेको छ।",status:"जिल्ला वस्तुगत विवरणमा आधारित",verified:true,
+       details:[
+         "जम्मा क्षेत्रफल १८.३७ वर्ग कि.मि. (जिल्ला वस्तुगत विवरण)",
+         "खेतीयोग्य जमिन १०.१८ वर्ग कि.मि. (५५.४८%)",
+         "वनजंगल ७.७४ वर्ग कि.मि. (४२.२९%)",
+         "आवासीय क्षेत्र ०.१५ वर्ग कि.मि. (०.८३%)",
+         "जलस्रोत/झाल ०.२७ वर्ग कि.मि. (१.४४%)",
+         "भूमि प्रकार: मुख्यतया कृषिजन्य मृदा; खेती र वन दोवुटै मुख्य उपयोग"
+       ],
+       source:"जिल्ला वस्तुगत विवरण (ओखलढुङ्गा) · श्रीचौर वडा ६ सूचनात्मक प्रोफाइल",caution:"तालिकामा कुल योग १८.३४ वर्ग कि.मि. लेखिएको छ; १८.३७ र १८.३४ मध्ये सही मान मूल स्रोतसँग रुजु गर्नुपर्ने।"},
+      {year:"२०८०/८१",category:"education",title:"विद्यालय तथा शैक्षिक अवस्था",description:"वडा क्षेत्रमा करिब २० वटा विद्यालय भवन रहेको छ (नयाँ र पुराना, सार्वजनिक र निजी दुवetypeका)। विद्यार्थी-शिक्षक संख्या, तह र उपलब्धि मूल शिक्षा अभिलेखबाट थपिनेछ।",status:"विवरण थप्न बाँकी",verified:false,
+       details:[
+         "करिब २० वटा विद्यालय भवन (नयाँ+पुराना संयोजन, सार्वजनिक+निजी)",
+         "विद्यार्थी संख्या, शिक्षक संख्या र तहगत विभाजन मूल कागजात आवश्यक",
+         "नगर/गाउँ विद्यालय र निजी विद्यालय दुवetypeका भवन रहेका छन्",
+         "नवीन अध्ययनले पुनः रूपान्तरण आवश्यक भनिएको छ"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (शिक्षा खण्ड)",caution:"विद्यालय गणना नवीन अध्ययनमा पुनः रूपान्तरण गर्नुपर्ने भनिएको छ; अन्तिम प्रकाशनअघि रुजु गर्नुहोस्।"},
+      {year:"२०८०/८१",category:"health",title:"स्वास्थ्य संस्था तथा सेवा",description:"वडा क्षेत्रमा २ वटा हेल्थ पोस्ट र १ वटा स्वास्थ्य चौकी रहेको छ। सेवा, जनशक्ति, खोप र स्वास्थ्य सूचकको प्रमाणित विवरण थपिनेछ।",status:"विवरण थप्न बाँकी",verified:false,
+       details:[
+         "२ वटा हेल्थ पोस्ट (एम्बुलेन्स सहित सेवा प्रवर्धन)",
+         "१ वटा स्वास्थ्य चौकी",
+         "हेल्थ पोस्टको नाम, स्थान र जनशक्ति विवरण मूल कागजात आवश्यक",
+         "खोप, NCD सेवा र स्वास्थ्य सूचकको वार्षिक तथ्याङ्क थपिनेछ"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (स्वास्थ्य खण्ड)",caution:"नवीन अध्ययनले स्वास्थ्य संस्थाका नाम र संख्या पुनः रूपान्तरण गर्न आवश्यक भनिएको छ।"},
+      {year:"२०८०/८१",category:"agriculture",title:"कृषि तथा पशुपालन",description:"वडा क्षेत्रमा खेतियोग्य जमिन ५५.४८% छ। सिँचाइ मुख्यतया कुलौबाट हुन्छ र १०+ नामांकित कृषि सडकहरूले उत्पादन-वितरणमा सजिलता दिलाउँछन्।",status:"विवरण थप्न बाँकी",verified:true,
+       details:[
+         "खेतीयोग्य जमिन १०.१८ वर्ग कि.मि. (कुल क्षेत्रफलको ५५.४८%)",
+         "सिँचाइ: मुख्यतया कुलौ (जल नहर) मार्फत — १२ वटा नामांकित कुलौहरू",
+         "कृषि सडक: स्वास्थ्य चौकी–पक्कटी–मसीने–मेकेबारी, मंगलबारे बजार–सेलेले–चेते–नयाँसेन, भलुडुङ्गी–बहिरै खोला–दुलल, मिरस–बोटेबोर, खोलखर्क–सेली, बर्दी–आखरबोटे",
+         "उत्पादन: मुख्यतया कर्सी, बालो, खोर्सानी र बराल; मीटर, मकै, खैरसुकी, नरिया र पिकल मुख्य उपजाविका",
+         "पशुपालन: गौ, भैंसी, बाख्रा, अन्डा र कुकुर; बालु र कुकुर मुख्य रोजाइ"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (कृषि खण्ड)",caution:"बाली र पशुको वार्षिक उत्पादन संख्या मूल कागजातबाट थपिनेछ।"},
+      {year:"२०८१/८२",category:"budget",title:"वडा सेवा-सूचना र राजस्व (२०८१ साउन–पुस)",description:"वडा कार्यालयद्वारा २०८१ साउन–पुस (५ महिना) को अवधिमा सेवा-सूचना दर्ता र राजस्व संग्रह गरिएको छ। यो पूर्ण आर्थिक वर्षको तथ्याङ्क होइन।",status:"मूल कागजात आवश्यक",verified:true,
+       details:[
+         "जन्म दर्ता: ४० · मृत्यु दर्ता: ८",
+         "विवाह दर्ता: ११",
+         "नागरिकता सिफारिस: ३३ · अन्य सिफारिस: ३३६",
+         "विविध प्रमाणित: ५२",
+         "सामाजिक सुरक्षा नयाँ: ९ · नवीकरण: २१६",
+         "राजस्व संग्रह: रू. ६३,९१५.५० (साउन–पुस, ५ महिना)",
+         "सूचना: यो तथ्याङ्क २०८१ साउन–पुस (५ महिना मात्र) को हो; पूर्ण वार्षिक बजेट र खर्च मूल बजेट पुस्तिकाबाट रुजु गर्नुपर्ने"
+       ],
+       source:"वडा कार्यालय प्रतिवेदन (श्रीचौर वडा ६ सूचनात्मक प्रोफाइल §१०)",caution:"यो ५-महिनाको आंशिक तथ्याङ्क हो। पूर्ण आर्थिक वर्षको बजेट, निकासा र खर्च मूल वार्षिक बजेट पुस्तिकाबाट थपिनेछ।"},
+      {year:"२०८१/८२",category:"roads",title:"सडक, पुल र विद्युत-सञ्चार",description:"वडा क्षेत्रमा १० वटा नामांकित पुलहरू रहेका छन् (झोलुङ्गे, बटन, कसु र रूखको)। विद्युत मुख्यतया NPL लाइनद्वारा र मोबाइल NTC/Ncell द्दारा सबै बस्तीमा पुगेको छ।",status:"विवरण थप्न बाँकी",verified:true,
+       details:[
+         "पुल (१० वटा): सेलेले ट्रस्ट पुल, चेते–थरे झोलुङ्गे, बीचटोल–दुले–फाल्टे, मोल्डु खोला–फाल्टे, बर्दी–आखरबोटे, बर्दी–पाले, खोलाबर्क–पाले, दमार–ललेबरी, काटे पुल, मिरस–भोटेवोर झोलुङ्गे",
+         "पुल प्रकार: झोलुङ्गे, कसु बटन, रूखको र मिश्र",
+         "विद्युत: NPL (नेपाल प्रसारण लाइन) मुख्यतया सबै बस्तीमा",
+         "सञ्चार: NTC र Ncell मोबाइल सिग्नल सबै बस्तीमा",
+         "सडक खण्ड, लम्बाइ, र लागत विवरण मूल कागजातबाट थपिनेछ"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (सडक-विद्युत-सञ्चार खण्ड)",caution:"सडक खण्ड र पुर्ख खण्डको विस्तारित तथ्याङ्क मूल वडा-कार्यक्रम सन्दर्भसँग रुजु गर्नुपर्ने।"},
+      {year:"२०८१/८२",category:"water",title:"खानेपानी आयोजना (११ वटा नामांकित)",description:"वडा क्षेत्रमा ११ वटा नामांकित खानेपानी आयोजनाहरू रहेका छन्। सबै बस्तीमा सरसफाइ र खुटो व्यवस्थापन सेवा रहेको छ।",status:"मूल कागजात आवश्यक",verified:true,
+       details:[
+         "खानेपानी आयोजना (११ वटा): साड्ले, धर्मशाला, बहिरै खोला, मंगलबारे, भंगे, गुफा डाँडा, निवारे, तरक्रे, मजुवा, चैते, चौकी",
+         "आयोजना-वार सञ्चिति, मुहान र लाभान्वित घरधुरीको विवरण मूल कागजातबाट थपिनेछ",
+         "सबै बस्तीमा सरसफाइ-पानी सेवा पुगेको छ (अन्तिम रूपान्तरण आवश्यक)"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (खानेपानी खण्ड)",caution:"आयोजनाको बजेट, निकासा, सम्पन्न मिति र लाभान्वित संख्या मूल वडा वार्षिक प्रतिवेदनबाट रुजु गर्नुपर्ने।"},
+      {year:"२०८१/८२",category:"tourism",title:"पर्यटन, सम्पदा तथा संस्कृति",description:"वडा क्षेत्रमा धार्मिक स्थल, पुरातन गुम्बा, गुफा, देवी स्थान र लोक-सांस्कृतिक अभ्यासहरू रहेका छन्। प्रमुख सम्पदा १० वटा नामांकित छन्।",status:"विवरण थप्न बाँकी",verified:true,
+       details:[
+         "धार्मिक सम्पदा (१० वटा): मंगलबारे शिव मन्दिर, भीमसेन खर्कको गुफा, खोला खर्कको कालिका, सेती देवी, पक्करी सिंह देवी, भालु खर्कको भूमेश्ठान, मंसिरे देवस्थान, धियो तिन गुम्बा, छोगालिड गुम्बा, घुमाउने मान",
+         "लोक-सांस्कृतिक अभ्यास: बालन, संगिनी, पञ्चबाजा, नौमती, डम्फु, बिनायो, मुरुङ्गा, ढोल, मादल, झ्याली, खैँजडी",
+         "पर्यटन सम्भावना: प्राकृतिक वन-जलस्रोत, पदमार्ग र बसाइ-संस्कृति संरक्षण",
+         "संरक्षण-प्रवर्धन कार्यक्रम विवरण मूल वडा-पर्यटन विभाजनसँग रुजु गर्नुपर्ने"
+       ],
+       source:"श्रीचौर वडा ६ सूचनात्मक प्रोफाइल (धार्मिक-संस्कृति खण्ड)",caution:"प्रत्येक सम्पदाको मिति, स्थान निर्देशांक र वर्तमान अवस्था मूल वडा-संस्कृति विभाजनका दस्तावेजसँग रुजु गर्नुहोस्।"},
+      {year:"२०८२/८३",category:"projects",title:"वडागत विकास आयोजना",description:"वडा क्षेत्रमा खानेपानी आयोजना निर्माण, कृषि सडक निर्माण-उन्नती र शिक्षा-स्वास्थ्य भवन विकास सुरू छ। आयोजनाको बजेट, ठेकेदार, प्रगति र सम्पन्न मिति प्रमाणित कागजातबाट थपिनेछ।",status:"विवरण थप्न बाँकी",verified:false,
+       details:[
+         "सुरू हुने आयोजना: खानेपानी (११ वटा), कृषि सडक (१०+ नामांकित), विद्यालय भवन (करिब २० वटा), स्वास्थ्य चौकी-पोस्ट",
+         "आयोजना-वार बजेट, निकासा, ठेकेदार/उपभोक्ता समिति, प्रगति र सम्पन्न मिति मूल वार्षिक वडा प्रतिवेदनबाट थपिनेछ",
+         "प्रगति दर र सम्पन्न अवस्था वर्तमान अध्ययनसँग रुजु गर्नुपर्ने"
+       ],
+       source:"वडा वार्षिक कार्य-विषय (मूल कागजात आवश्यक)",caution:"आयोजनाको आर्थिक तथ्याङ्क (बजेट, निकासा, खर्च) मूल वडा वार्षिक बजेट-निकासा कागजातबाट रुजु गर्नुपर्ने।"},
+      {year:"२०८२/८३",category:"services",title:"नागरिक सेवा तथा प्रशासनिक तथ्याङ्क",description:"वडा कार्यालयद्वारा नागरिक सेवा प्रवाह गरिन्छ। सेवा दर्ता, सिफारिस, सामाजिक सुरक्षा र राजस्वका वार्षिक तथ्याङ्क वडा कार्यालयको वार्षिक प्रतिवेदनबाट थपिनेछन्।",status:"विवरण थप्न बाँकी",verified:false,
+       details:[
+         "नागरिक सेवा दर्ता: जन्म, मृत्यु, विवाह, नागरिकता, विविध प्रमाणित (विवरण §६ देखि)",
+         "सामाजिक सुरक्षा: नयाँ ९, नवीकरण २१६ (२०८१ साउन–पुस)",
+         "वडा कार्यालय सम्पर्क: ward6.molungmun@gmail.com",
+         "वडा वेबसाइट: molungmun.gov.np · पुरानो अभिलेख: web.archive.org",
+         "वार्षिक तथ्याङ्क पूर्ण वडा वार्षिक प्रतिवेदनबाट थपिनेछ"
+       ],
+       source:"वडा कार्यालय · श्रीचौर वडा ६ सूचनात्मक प्रोफाइल §१२",caution:"यो तथ्याङ्क २०८१ साउन–पुस (५ महिना) को हो; पूर्ण वार्षिक तथ्याङ्क वडा कार्यालय प्रतिवेदनबाट रुजु गर्नुहोस्।"}
     ];
     window.renderShreechaurArchive = function () {
       const host = document.getElementById("sha-results");
@@ -15474,23 +15431,49 @@ body{top:0!important}
       const year = document.getElementById("sha-year")?.value || "all";
       const cat = document.getElementById("sha-category")?.value || "all";
       const q = (document.getElementById("sha-search")?.value || "").trim().toLocaleLowerCase("ne");
+      const verifiedOnly = document.getElementById("sha-verified-only")?.checked;
       const filtered = shreechaurArchiveRecords.filter(r =>
         (year === "all" || r.year === year) &&
         (cat === "all" || r.category === cat) &&
-        (!q || (r.title + " " + r.description + " " + r.year + " " + r.status).toLocaleLowerCase("ne").includes(q))
+        (!q || (r.title + " " + r.description + " " + r.year + " " + r.status + (r.details || []).join(" ") + (r.source || "")).toLocaleLowerCase("ne").includes(q)) &&
+        (!verifiedOnly || r.verified)
       );
       host.innerHTML = filtered.length ? filtered.map(r => `
-        <article class="neu-card" style="padding:14px;">
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><small>${r.year}</small><small>${r.status}</small></div>
-          <h3 style="font-size:16px;margin:9px 0 6px;">${r.title}</h3>
-          <p style="font-size:13px;line-height:1.7;margin:0;">${r.description}</p>
-        </article>`).join("") : '<p>यस छनोटमा अभिलेख भेटिएन।</p>';
+        <article class="sha-card neu-card" style="padding:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="sha-cat-chip sha-cat-${r.category}">${r.category === "profile" ? "📋 वडा परिचय" : r.category === "education" ? "🏫 शिक्षा" : r.category === "health" ? "🏥 स्वास्थ्य" : r.category === "agriculture" ? "🌾 कृषि" : r.category === "budget" ? "💰 बजेट" : r.category === "roads" ? "🛣️ सडक-पुल" : r.category === "water" ? "💧 खानेपानी" : r.category === "tourism" ? "🏞️ पर्यटन-संस्कृति" : r.category === "projects" ? "🏗️ आयोजना" : "📑 नागरिक सेवा"}</span>
+            <span class="sha-year-badge">${r.year}</span>
+            ${r.verified ? '<span class="sha-verified" title="प्रमाणित स्रोतमा आधारित">✓ प्रमाणित</span>' : '<span class="sha-unverified" title="मूल कागजातसँग रुजु गर्नुपर्ने">⏳ रुजु हुन बाँकी</span>'}
+          </div>
+          <h3 style="font-size:16px;margin:0 0 6px;font-weight:700;color:var(--text-main,#1f1712);">${r.title}</h3>
+          <p style="font-size:13px;line-height:1.75;margin:0 0 10px;color:var(--text-secondary,#57534e);">${r.description}</p>
+          ${r.details && r.details.length ? `
+            <details class="sha-details">
+              <summary style="font-size:12px;font-weight:700;color:var(--accent-blue,#2563eb);cursor:pointer;user-select:none;">▸ विवरण सूची देख्नुहोस्</summary>
+              <ul style="font-size:12.5px;line-height:1.85;padding-left:18px;margin:8px 0 0;list-style:disc;color:var(--text-main,#1f1712);">
+                ${r.details.map(d => '<li>' + d + '</li>').join("\n")}
+              </ul>
+            </details>` : ""}
+          ${r.source ? `<div style="margin-top:10px;font-size:11px;color:#78716c;"><strong>स्रोत:</strong> ${r.source}</div>` : ""}
+          ${r.caution ? `<div style="margin-top:6px;font-size:11px;font-style:italic;color:#a16207;background:#fef9c3;padding:5px 9px;border-radius:6px;">⚠️ ${r.caution}</div>` : ""}
+        </article>`).join("") : '<p style="grid-column:1/-1;">यस छनोटमा अभिलेख भेटिएन।</p>';
     };
     document.addEventListener("change", function(e) {
       if (e.target && ["sha-year","sha-category"].includes(e.target.id)) renderShreechaurArchive();
+      if (e.target && e.target.id === "sha-verified-only") renderShreechaurArchive();
     });
     document.addEventListener("input", function(e) {
       if (e.target && e.target.id === "sha-search") renderShreechaurArchive();
+    });
+    document.querySelectorAll(".sha-cat-quick").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const cat = btn.dataset.cat;
+        const sel = document.getElementById("sha-category");
+        if (sel) sel.value = cat;
+        document.querySelectorAll(".sha-cat-quick").forEach(b => b.classList.remove("sha-cat-active"));
+        btn.classList.add("sha-cat-active");
+        renderShreechaurArchive();
+      });
     });
 
     window.openGovDirectory = function () { showScreen("screen-gov-directory"); };
